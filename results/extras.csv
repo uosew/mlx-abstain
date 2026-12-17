@@ -1,0 +1,6 @@
+case,n,accepted,missing_data,null_energy,regime_shift,impulsive_outliers,heteroscedasticity
+walk,100,0,0,100,0,0,0
+hetero,100,0,0,0,0,0,100
+spike,100,0,0,0,0,100,0
+missing,100,0,100,0,0,0,0
+tiny,100,0,0,100,0,0,0

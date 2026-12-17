@@ -1,0 +1,4 @@
+scenario,n,accepted,rejected,upper95,change_detected,null_energy
+null_white,50,0,50,0.05815507911697225,0,50
+null_ar,50,0,50,0.05815507911697225,0,50
+shift,50,0,50,0.05815507911697225,50,0

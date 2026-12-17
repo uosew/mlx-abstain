@@ -1,0 +1,52 @@
+{
+  "fit_samples": 800,
+  "calibration": 280,
+  "q": 2.478527784347534,
+  "roughness_threshold": 0.9291532039642334,
+  "summary": [
+    {
+      "group": "all",
+      "n": 336,
+      "rho": -0.14298518002033234,
+      "iid_hits": 312,
+      "protected_hits": 327,
+      "iid_width": 1.8543833494186401,
+      "protected_width": 2.3221726417541504,
+      "spikes": 0,
+      "hetero": 46
+    },
+    {
+      "group": "clean_transient",
+      "n": 230,
+      "rho": -0.1895071268081665,
+      "iid_hits": 213,
+      "protected_hits": 222,
+      "iid_width": 2.0343551635742188,
+      "protected_width": 2.4638149738311768,
+      "spikes": 0,
+      "hetero": 0
+    },
+    {
+      "group": "noisy",
+      "n": 46,
+      "rho": 0.2062458097934723,
+      "iid_hits": 45,
+      "protected_hits": 46,
+      "iid_width": 2.521113395690918,
+      "protected_width": 2.796372413635254,
+      "spikes": 0,
+      "hetero": 46
+    },
+    {
+      "group": "quiet",
+      "n": 60,
+      "rho": -0.23239485919475555,
+      "iid_hits": 54,
+      "protected_hits": 59,
+      "iid_width": 0.6533327102661133,
+      "protected_width": 1.4156572818756104,
+      "spikes": 0,
+      "hetero": 0
+    }
+  ]
+}

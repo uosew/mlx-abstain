@@ -1,0 +1,91 @@
+{
+  "holdout": [
+    {
+      "case": "white",
+      "n": 500,
+      "accepted": 495,
+      "mismatch": 0,
+      "max_error": 1.862645149230957e-09,
+      "coverage": 0.95250004529953,
+      "simultaneous": 0.9540000557899475
+    },
+    {
+      "case": "ar",
+      "n": 500,
+      "accepted": 488,
+      "mismatch": 0,
+      "max_error": 2.7939677238464355e-08,
+      "coverage": 0.9632500410079956,
+      "simultaneous": 0.956000030040741
+    },
+    {
+      "case": "null_white",
+      "n": 50,
+      "accepted": 0,
+      "mismatch": 0,
+      "max_error": 7.450580596923828e-08,
+      "coverage": null,
+      "simultaneous": null
+    },
+    {
+      "case": "null_ar",
+      "n": 50,
+      "accepted": 0,
+      "mismatch": 0,
+      "max_error": 1.1920928955078125e-06,
+      "coverage": null,
+      "simultaneous": null
+    },
+    {
+      "case": "shift",
+      "n": 50,
+      "accepted": 0,
+      "mismatch": 0,
+      "max_error": 1.728534698486328e-05,
+      "coverage": null,
+      "simultaneous": null
+    }
+  ],
+  "latency": [
+    {
+      "batch": 1,
+      "mode": "base",
+      "p50": 0.23654199999999997,
+      "p95": 0.2614506499999999,
+      "p99": 0.8126379199999886,
+      "peak_mb": 0.000122,
+      "throughput": 3923.951004292097,
+      "overhead": 1.0
+    },
+    {
+      "batch": 1,
+      "mode": "metal",
+      "p50": 0.2861665,
+      "p95": 0.36244315,
+      "p99": 1.8413600799999994,
+      "peak_mb": 0.000218,
+      "throughput": 3186.235584625862,
+      "overhead": 1.2097914958020142
+    },
+    {
+      "batch": 32,
+      "mode": "base",
+      "p50": 0.23314600000000002,
+      "p95": 0.2563520999999998,
+      "p99": 1.87850367,
+      "peak_mb": 0.0056,
+      "throughput": 125379.64761391797,
+      "overhead": 1.0
+    },
+    {
+      "batch": 32,
+      "mode": "metal",
+      "p50": 0.277146,
+      "p95": 0.29726069999999993,
+      "p99": 0.38866332999999975,
+      "peak_mb": 0.006224,
+      "throughput": 111336.84501804013,
+      "overhead": 1.1887229461367554
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "hardware": {
+    "resource_limit": 499000,
+    "max_buffer_length": 9534832640,
+    "architecture": "applegpu_g16g",
+    "memory_size": 17179869184,
+    "max_recommended_working_set_size": 12713115648,
+    "device_name": "Apple M4"
+  },
+  "device": "Device(gpu, 0)",
+  "os": "26.5.1",
+  "python": "3.14.0",
+  "mlx": "0.32.5",
+  "numpy": "2.5.5",
+  "load": [
+    2.427734375,
+    2.1220703125,
+    1.82373046875
+  ],
+  "end_load": [
+    2.43505859375,
+    2.1337890625,
+    1.83154296875
+  ]
+}
