@@ -1,0 +1,45 @@
+name: Publish mlx-abstain 0.4.0
+on:
+  workflow_dispatch:
+    inputs:
+      registry:
+        type: choice
+        description: Target registry
+        required: true
+        options: [testpypi, pypi]
+
+permissions: {}
+concurrency: publish-v040
+jobs:
+  publish:
+    if: github.repository == 'uosew/mlx-abstain' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: ${{ inputs.registry }}
+    permissions:
+      id-token: write
+    steps:
+      - name: Fetch and verify the two immutable release artifacts
+        shell: bash
+        env:
+          REGISTRY: ${{ inputs.registry }}
+        run: |
+          set -euo pipefail
+          mkdir dist
+          cd dist
+          cat > ../checksums <<'SUMS'
+          659677961ecc686c5ffc5992f39447e8b0845958ab1ebf5d90f536d1769ad1aa  mlx_abstain-0.4.0.tar.gz
+          858ee13e0edf5d84533d2d67e46e6ac6c6fdb9854e84d9aec91baddbe3e39161  mlx_abstain-0.4.0-py3-none-any.whl
+          SUMS
+          for file in mlx_abstain-0.4.0.tar.gz mlx_abstain-0.4.0-py3-none-any.whl; do
+            curl -fsSL --retry 3 -o "$file" "https://github.com/uosew/mlx-abstain/releases/download/v0.4.0/$file"
+          done
+          sha256sum --check ../checksums
+          if [[ "$REGISTRY" == pypi ]]; then
+            curl -fsSL --retry 3 https://test.pypi.org/pypi/mlx-abstain/0.4.0/json |
+              jq -r '.urls[] | "\(.digests.sha256)  \(.filename)"' | sort | diff ../checksums -
+          fi
+      - name: Publish with OIDC
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
+        with:
+          repository-url: ${{ inputs.registry == 'testpypi' && 'https://test.pypi.org/legacy/' || 'https://upload.pypi.org/legacy/' }}
