@@ -10,19 +10,26 @@ Calibrate prediction intervals on Apple Silicon and check incoming signals for d
 pip install mlx-abstain
 ```
 
-[Quick start](#quick-start) · [Multistep example](examples/multistep.py) · [M4 thermal data](examples/m4_thermal_real.py) · [Benchmark report](REPORT.md)
+[Quick start](#quick-start) · [PyPI](https://pypi.org/project/mlx-abstain/) · [Thermal example](examples/m4_thermal_real.py) · [Multistep example](examples/multistep.py) · [Full report](REPORT.md)
 
-## How well do 16-step forecasts hold up?
+## What happens 16 seconds ahead?
 
-On Apple M4 thermal data, the MLP16 model’s intervals covered **46.25%** of target values under the independent-noise (IID) assumption. With `mlx-abstain`, coverage averaged **94.65%** across the same 16 steps, against a 95% target.
+A temperature forecast gets harder as you look further ahead. In our M4 sensor example, using the same one-step uncertainty estimate at every step covered **90.7%** of temperatures at one second and just **29.2%** at 16 seconds. Calibrating each step separately kept average coverage near the **95%** target.
 
-> **Metal overhead on Apple M4 · 1.14×–1.39× baseline latency**
->
-> Adding the gate increased median latency by 14–39% across [24 benchmark configurations](results/multistep_latency.csv) with batch sizes 1 and 32 and horizons of 4, 8 and 16 steps.
+![MLP16 on M4 thermal windows. Average marginal coverage was 94.65% with mlx-abstain and 46.25% with the IID baseline.](results/thermal_coverage.png)
 
-![Marginal coverage at each of 16 forecast steps for ARX and MLP16 on M4 thermal data and nonlinear simulations. The dashed line marks 95%.](results/horizons.png)
+The forecasts are identical. The intervals change. Across 332 overlapping windows, the calibrated intervals were wider than the naive IID intervals and **13.31% narrower** than standard split conformal intervals. These averages include all windows, even the three where the gate abstained.
 
-*Each point shows how often the calibrated interval covered the target at that forecast step. The [per-step data](results/horizons.csv) and [IID comparison](results/multistep.csv) are available as CSV.*
+| MLP16 · 16 steps | Coverage | Mean full width | Interval score ↓ |
+|---|---:|---:|---:|
+| IID one-step scale | 46.25% | 2.33 °C | 55.74 |
+| Gaussian per step | 96.84% | 13.58 °C | 17.00 |
+| Split conformal per step | 93.99% | 11.41 °C | 16.76 |
+| **mlx-abstain** | **94.65%** | **9.89 °C** | **15.21** |
+
+A lower score rewards narrower intervals while penalizing missed temperatures. [Compare all configurations](#where-does-adaptive-scaling-help) · [Download the data](results/interval_comparison.csv)
+
+> **Metal on Apple M4** · Median latency with the gate was **1.14×–1.39×** model-only latency across [24 multistep configurations](results/multistep_latency.csv).
 
 ## Quick start
 
@@ -42,13 +49,24 @@ print(decision.status, decision.prediction if decision.accepted else decision.re
 
 The seeded example prints `ACCEPT` and eight predictions. If the gate abstains, the same code prints `decision.reason`.
 
+## Choose a gate
+
+| Forecasting task | Interface | Working example |
+|---|---|---|
+| Periodic signals with a known period | `AbstentionGate` | [Harmonic forecast](examples/quickstart.py) |
+| One step from a trained MLX model | `CausalGate` | [Temperature prediction](examples/nonharmonic.py) |
+| Several future steps from one input | `MultiStepGate` | [ARX and MLP16](examples/multistep.py) |
+
+<details>
+<summary>Model adapters, calibration inputs and Metal inference</summary>
+
 ### Bring your own model
 
 A model adapter implements `forecast(x) -> Forecast` for float32 arrays shaped (batch, time). Return the fitted history, forecast (batch, horizon), equal-block forecasts (batch, blocks, horizon), iid standard error per unit residual noise and optional block supports. Block estimates should average to the full forecast. Supply a separate calibration set matching your forecasting target. Refit after any model, horizon or distribution change.
 
 Use `predict` for one decision, `batch` for MLX diagnostics and `compiled(model)` for a pure fixed-model graph. Outputs of the compiled path are prediction, marginal and simultaneous half-widths and code (zero means accept). Rebuild compiled graphs after calibration changes. Use `Stream` for rolling updates. Standalone routines live in `uncertainty`, `residuals`, `stability` and `calibration`.
 
-## One-step forecasts without a harmonic basis
+### One-step forecasts without a harmonic basis
 
 A frozen MLX callable takes a two-dimensional array of feature rows and returns one float32 value per row. Encode lags in each row. Feature collection must stop before the target, and inference must be deterministic and independent across rows. The last row is the forecast origin. Earlier rows have known outcomes.
 
@@ -62,7 +80,7 @@ prediction, half_width, code = predict_gpu(x, history)
 
 Features have shape (batch, T+1, inputs), history (batch, T) and calibration targets (batch,). Use float32 and T divisible by four, at least 32. Code zero means accept. Refit and rebuild the kernel after changing the model or input distribution. The causal decision has no structural stability estimate. Its stability field is NaN. The standard harmonic interface remains available. Pass `sensitive=True` to an AbstentionGate for the v0.3 weak-anomaly profile. The default retains the previous conservative detector.
 
-## Direct multistep forecasts
+### Direct multistep forecasts
 
 Use a frozen, row-independent MLX callable that maps (rows, features) to (rows, H) for H consecutive future steps starting at +1. Supply only features available at each origin. The training RMSE vector must come from training data and have one positive entry per horizon. The calibration target has shape (batch, H). The observed history still has shape (batch, T). Its last sample is known at forecast time.
 
@@ -78,23 +96,62 @@ The two width arrays contain half-widths. The returned Decision defaults to the 
 
 For the harmonic model choose `AbstentionGate(mode="fast", innovations=True)` to run the new conditional residual check. The legacy sensitive profile is available via `sensitive=True`. CausalGate includes a standardized adjacent-error contrast by default. Pass `contrast=False` to retain the previous behavior.
 
+</details>
+
+## Where does adaptive scaling help?
+
+We compared the same point forecasts with two ways of setting interval widths. Standard split conformal uses a fixed error quantile for each step. `mlx-abstain` adjusts the width to recent forecast errors.
+
+![Interval score improved in all six thermal comparisons and declined in five of six simulations.](results/interval_scores.png)
+
+On the M4 thermal sample the score fell **7.31%** on average. In nonlinear simulations it rose **0.40%**. Each model and horizon gets equal weight. The thermal sample comes from two previously examined sessions with overlapping windows. These exploratory results do not establish superiority on new deployments.
+
+[Methods and all 12 comparisons](REPORT.md#interval-comparison) · [Source code](benchmarks/interval_comparison.py) · [CSV](results/interval_comparison.csv)
+
 ## Apple M4 measurements
+
+![Latency ratios of gated and model-only inference on Apple M4 for ARX and MLP16 at batches 1 and 32.](results/metal_multistep.png)
+
+The gate added **14–39%** to median latency. For example, on the thermal MLP16 model at 16 steps and batch size 1, median latency went from **0.232 ms to 0.281 ms**. Timings cover synchronized inference after warm-up. [Latency CSV with p95 and p99](results/multistep_latency.csv)
+
+Marginal coverage counts individual forecast steps. Simultaneous coverage requires the entire path to fit inside a separately calibrated, wider band.
 
 | Direct horizons | Marginal coverage | Simultaneous coverage | Maximum median ratio |
 |---|---:|---:|---:|
 | M4 identification, 4/8/16 | 93.11–94.80% | 94.28–96.12% | 1.335× |
 | Nonlinear simulations, 4/8/16 | 95.10–95.78% | 95.05–95.80% | 1.390× |
 
-On paired correlated-noise windows, 3σ pulse rejection increased from 10.8% to 90.2% and 1σ level shift rejection from 32.8% to 46.2%. Clean rejections increased from 0.8% to 1.7%. Many small impulses in white noise remain undetected.
+[Coverage by forecast step](results/horizons.png) · [Multistep results](results/multistep.csv)
+
+## What triggers abstention?
+
+In the paired synthetic harmonic benchmark, the new detector caught more anomalies in correlated noise and rejected more clean windows. Each row uses 1,000 windows per profile.
+
+| Input | Previous profile | New profile |
+|---|---:|---:|
+| 3σ impulse in correlated noise | 10.8% | 90.2% |
+| 3σ impulse in white noise | 8.5% | 10.6% |
+| 1σ level shift in correlated noise | 32.8% | 46.2% |
+| Clean signal with correlated noise | 0.8% | 1.7% |
+
+These are rejection rates, including rejections for other reasons. Weak impulses in white noise remain hard to detect. [Detection curves](results/weak.png) · [Counts and reasons](results/weak.csv)
 
 ## Reproduce the benchmarks
 
-Clone this repository or extract the [full project ZIP](https://github.com/uosew/mlx-abstain/releases/download/v0.4.0/mlx-abstain-0.4.0.zip). Both include the examples and an anonymized [thermal sample](examples/data/m4_thermal_sample.csv). The PyPI distributions exclude the sample. Run these commands from the project root.
+Use the current GitHub checkout for the post-release comparisons and figures. The [v0.4.0 ZIP](https://github.com/uosew/mlx-abstain/releases/download/v0.4.0/mlx-abstain-0.4.0.zip) contains the original benchmarks, examples and an anonymized [thermal sample](examples/data/m4_thermal_sample.csv). The PyPI distributions exclude the sample. Run these commands from the project root.
 
 ```sh
 python -m pip install -e '.[test,benchmark]'
 python -m pytest -q
 python examples/multistep.py
+python -m benchmarks.interval_comparison
+python -m benchmarks.evidence_plots
+```
+
+<details>
+<summary>Rerun the original benchmark suite (overwrites saved measurements)</summary>
+
+```sh
 python -m benchmarks.run_mlx_demo --phase test
 python -m benchmarks.multistep
 python -m benchmarks.generalization
@@ -102,6 +159,8 @@ python -m benchmarks.weak
 python -m benchmarks.matched
 python -m benchmarks.fused
 ```
+
+</details>
 
 ## Limitations
 

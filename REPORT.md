@@ -2,6 +2,50 @@
 
 Apple M4 GPU, 16 GiB, MLX 0.32.5. [Instructions](README.md) · [Frozen source, data and calibration](results/manifest.sha256)
 
+## Interval comparison
+
+This exploratory analysis was added after the v0.4.0 release. It reuses the [original protocol](#multistep-protocol) and the frozen model predictions for each comparison. Every method sees the same evaluation targets. All origins count, including abstentions. In the 16-step thermal MLP16 run the gate accepted 329/332 origins. Restricting the calibrated bands to those origins changes marginal coverage from 94.65% to 95.44%. The full-sample comparison avoids rewarding rejection.
+
+![Coverage and full width by method on MLP16 thermal data](results/thermal_coverage.png)
+
+### Four ways to construct a 95% interval
+
+- **IID** applies 1.959964 times the historical one-step scale to every step at an origin.
+- **Gaussian** uses 1.959964 times the calibration RMSE for each step separately, assuming errors centered on zero.
+- **Split** uses the absolute calibration error at rank `ceil(0.95 × (n + 1))` per step.
+- **mlx-abstain** uses the same rank on absolute errors divided by the past-only scale at each calibration origin. At inference it multiplies the quantile by the current scale.
+
+For absolute error `e` and half-width `w`, the 95% interval score is `2w + 40 × max(e − w, 0)`. We average over forecast origins and steps. A lower score means a better balance between narrow intervals and the size of misses. Scores are in °C for thermal data and simulation units for nonlinear paths. Compare scores within a row. The last column is `100 × (1 − mlx-abstain / Split)` before rounding.
+
+| Sample | Model | Steps | Origins | IID | Gaussian | Split | mlx-abstain | Reduction vs Split |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| M4 | ARX | 4 | 335 | 5.3051 | 5.0091 | 5.1083 | 4.6795 | +8.40% |
+| M4 | ARX | 8 | 334 | 9.0312 | 7.2644 | 7.4993 | 7.0157 | +6.45% |
+| M4 | ARX | 16 | 332 | 17.9220 | 12.0963 | 12.2416 | 11.7773 | +3.79% |
+| M4 | MLP16 | 4 | 335 | 13.4103 | 8.0062 | 8.0061 | 7.4153 | +7.38% |
+| M4 | MLP16 | 8 | 334 | 25.2028 | 10.9166 | 10.8635 | 9.9277 | +8.61% |
+| M4 | MLP16 | 16 | 332 | 55.7384 | 16.9984 | 16.7582 | 15.2131 | +9.22% |
+| nonlinear | ARX | 4 | 2000 | 4.2397 | 2.4764 | 2.4697 | 2.4638 | +0.24% |
+| nonlinear | ARX | 8 | 2000 | 10.7675 | 4.1103 | 4.0738 | 4.0828 | -0.22% |
+| nonlinear | ARX | 16 | 2000 | 22.3700 | 5.3437 | 5.3177 | 5.3827 | -1.22% |
+| nonlinear | MLP16 | 4 | 2000 | 3.7391 | 2.2726 | 2.2708 | 2.2744 | -0.16% |
+| nonlinear | MLP16 | 8 | 2000 | 11.0227 | 4.0794 | 4.0174 | 4.0321 | -0.37% |
+| nonlinear | MLP16 | 16 | 2000 | 24.3534 | 5.4314 | 5.3783 | 5.4130 | -0.64% |
+
+![Paired interval score reductions by model, sample and horizon](results/interval_scores.png)
+
+Thermal scores improved in 6/6 comparisons (mean reduction 7.31%). Synthetic scores improved in 1/6 (mean reduction −0.40%). The averages weight each model and horizon equally. Scores and coverage can move in different directions. At 16 steps on thermal ARX, coverage dropped from 93.81% to 93.20% while the mean full width fell from 6.05 °C to 4.59 °C.
+
+The thermal windows overlap and the synthetic paths are reused across horizons. These comparisons are descriptive. No significance test, independent blind validation or head-to-head comparison with SPCI or AcMCP was performed.
+
+### Reproduce this analysis
+
+From the current checkout on Apple Silicon, install the benchmark dependencies with `python -m pip install -e '.[benchmark]'`. Run `python -m benchmarks.interval_comparison` to recreate the [48 rows](results/interval_comparison.csv). The script checks the original manifest, model predictions, archived coverage, mean widths and acceptance counts. Per-step columns beyond each forecast horizon are empty. Only the gated method supplies an acceptance count.
+
+Run `python -m benchmarks.evidence_plots` to redraw the three figures from saved CSVs. The latency plot uses the [original 24 measurements](results/multistep_latency.csv). For each configuration we alternate execution order, discard 20 warm-up pairs and synchronize each timed call for 500 pairs. The denominator is model-only inference on the latest feature row. The numerator includes the history-based gate and both interval types. This comparison excludes training and calibration.
+
+![Apple M4 synchronized median latency ratios](results/metal_multistep.png)
+
 ## Multistep protocol
 
 For H=4, 8 and 16, ARX and MLP16 output H future values directly from current features. The nonlinear residual branch uses 16 tanh units with 300 Adam updates. No future exogenous inputs are supplied. For each completed historical origin only the one-step error enters the diagnostics. All steps share the origin decision. Scale pools history MSE using an effective sample size from AR(1) correlation and the training MSE with weight 32. The confidence level is 95%.
