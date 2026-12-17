@@ -1,12 +1,32 @@
-# mlx-abstain 0.4.0
+# mlx-abstain
 
-Selective forecasting for Apple Silicon. Estimate uncertainty from temporal blocks, diagnose correlated residuals and return a reason when the gate abstains. The core uses MLX. This local build also installs NumPy for the examples.
+[![PyPI version](https://img.shields.io/pypi/v/mlx-abstain.svg?color=0071e3)](https://pypi.org/project/mlx-abstain/) [![Python versions](https://img.shields.io/badge/python-3.10%2B-3776ab)](https://pypi.org/project/mlx-abstain/) [![License MIT](https://img.shields.io/badge/license-MIT-238636)](LICENSE)
 
-## Install
+**Give your MLX time-series model a way to say “I don’t know.”**
 
-On an Apple Silicon Mac with Python 3.10+ run `python -m pip install -e .` from this checkout. For a wheel, run `python -m pip install mlx_abstain-0.4.0-py3-none-any.whl`. Examples and local sensor data are in the full project ZIP only. The wheel and source distribution exclude the telemetry. To run the examples from any directory, use the absolute path to each script in the extracted ZIP. The CSV is resolved relative to the script. The optional `--save` flag requires Matplotlib.
+Calibrate prediction intervals on Apple Silicon and check incoming signals for drift, sudden spikes and changes in noise. Get an `ACCEPT` decision with a forecast or an `ABSTAIN` decision with a reason.
+
+```sh
+pip install mlx-abstain
+```
+
+[Quick start](#quick-start) · [Multistep example](examples/multistep.py) · [M4 thermal data](examples/m4_thermal_real.py) · [Benchmark report](REPORT.md)
+
+## How well do 16-step forecasts hold up?
+
+On Apple M4 thermal data, the MLP16 model’s intervals covered **46.25%** of target values under the independent-noise (IID) assumption. With `mlx-abstain`, coverage averaged **94.65%** across the same 16 steps, against a 95% target.
+
+> **Metal overhead on Apple M4 · 1.14×–1.39× baseline latency**
+>
+> Adding the gate increased median latency by 14–39% across [24 benchmark configurations](results/multistep_latency.csv) with batch sizes 1 and 32 and horizons of 4, 8 and 16 steps.
+
+![Marginal coverage at each of 16 forecast steps for ARX and MLP16 on M4 thermal data and nonlinear simulations. The dashed line marks 95%.](results/horizons.png)
+
+*Each point shows how often the calibrated interval covered the target at that forecast step. The [per-step data](results/horizons.csv) and [IID comparison](results/multistep.csv) are available as CSV.*
 
 ## Quick start
+
+On an Apple Silicon Mac with Python 3.10+, calibrate on 100 noisy signals, then forecast the next eight values of a separate signal.
 
 ```python
 import mlx.core as mx
@@ -19,6 +39,10 @@ gate = AbstentionGate().fit(model, observed[:100, :128], clean[:100, 128:])
 decision = gate.predict(model, observed[100, :128])
 print(decision.status, decision.prediction if decision.accepted else decision.reason)
 ```
+
+The seeded example prints `ACCEPT` and eight predictions. If the gate abstains, the same code prints `decision.reason`.
+
+### Bring your own model
 
 A model adapter implements `forecast(x) -> Forecast` for float32 arrays shaped (batch, time). Return the fitted history, forecast (batch, horizon), equal-block forecasts (batch, blocks, horizon), iid standard error per unit residual noise and optional block supports. Block estimates should average to the full forecast. Supply a separate calibration set matching your forecasting target. Refit after any model, horizon or distribution change.
 
@@ -63,7 +87,9 @@ For the harmonic model choose `AbstentionGate(mode="fast", innovations=True)` to
 
 On paired correlated-noise windows, 3σ pulse rejection increased from 10.8% to 90.2% and 1σ level shift rejection from 32.8% to 46.2%. Clean rejections increased from 0.8% to 1.7%. Many small impulses in white noise remain undetected.
 
-## Reproduce from the full project ZIP
+## Reproduce the benchmarks
+
+Clone this repository or extract the [full project ZIP](https://github.com/uosew/mlx-abstain/releases/download/v0.4.0/mlx-abstain-0.4.0.zip). Both include the examples and an anonymized [thermal sample](examples/data/m4_thermal_sample.csv). The PyPI distributions exclude the sample. Run these commands from the project root.
 
 ```sh
 python -m pip install -e '.[test,benchmark]'
@@ -79,4 +105,4 @@ python -m benchmarks.fused
 
 ## Limitations
 
-95% is the nominal calibration level. Exact split-conformal guarantees require exchangeable trajectories. S01 and S02 are previously examined identification sessions with overlapping windows. No blind rollout was accessed. The model must encode its own lags and prevent future information entering the features. Runtime ratios refer to synchronized steady-state medians on tested shapes. See [measurements](REPORT.md), [horizons](results/horizons.png) and [anomaly curves](results/weak.png). Software is MIT licensed. Telemetry remains local.
+95% is the nominal calibration level. Exact split-conformal guarantees require exchangeable trajectories. S01 and S02 are previously examined identification sessions with overlapping windows. No blind rollout was accessed. The model must encode its own lags and prevent future information entering the features. Runtime ratios refer to synchronized steady-state medians on tested shapes. See [measurements](REPORT.md), [horizons](results/horizons.png) and [anomaly curves](results/weak.png). The thermal example processes the bundled sample locally.
