@@ -390,3 +390,12 @@ See [META_EVOLUTION_REPORT.md](META_EVOLUTION_REPORT.md). A separate
 optional CPU-LLM proposal pilot is available in
 `benchmarks.meta_evolution_llm_pilot`; it measures policy selection, not
 model-alone mathematical discovery.
+
+### Experimental: Living Brain proof-carrying rule synthesis
+
+The Meta-Evolution Engine can now synthesize local mathematical pruning
+inequalities rather than just combine named policies. Generated rules are
+independently checked, exportable to Lean 4, and reusable via generic
+hypergraph matching. The experimental candidates did not beat the existing
+champion on paired 100-instance benchmarks, so the conservative validation
+gate does not promote them. See [the synthesis report](RULE_SYNTHESIS_REPORT.md).

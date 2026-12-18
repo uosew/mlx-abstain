@@ -276,6 +276,8 @@ class ExactSearch:
                 typ,g=group[:2]
                 if typ=="dual":
                     cap-=group[2]
+                elif typ in ("rule","rule_weighted"):
+                    cap-=group[4]
                 else:
                     self.charge(g.bit_count())
                     ws = [self.w[i] for i in bits(g)]
@@ -402,6 +404,29 @@ def verify(problem: Problem, result: dict, *, require_certificate=True):
                     if any({i,j} not in residual for i in G for j in G if i<j):
                         raise ValueError("false clique")
                     cap -= sum(w[i] for i in G)-max(w[i] for i in G)
+                elif typ in ("rule","rule_weighted"):
+                    from .rule_synthesis import independent_rule_check, MAX_VERTICES
+                    if len(group)!=5 or len(G)>MAX_VERTICES:
+                        raise ValueError("malformed synthesized bound")
+                    _, _, rhs, masks, loss = group
+                    if not isinstance(masks,(list,tuple)) or not masks or any(type(m) is not int or m<=0 for m in masks):
+                        raise ValueError("malformed synthesized premises")
+                    premises=[set(bits(m)) for m in masks]
+                    if any(e not in residual or not e<=G for e in premises):
+                        raise ValueError("false synthesized premise")
+                    index={v:i for i,v in enumerate(sorted(G))}
+                    independent_rule_check(len(G),[tuple(index[i] for i in e) for e in premises],rhs)
+                    if typ == "rule_weighted":
+                        from itertools import combinations
+                        optimum=max(sum(w[i] for i in subset)
+                                    for k in range(len(G)+1) for subset in combinations(sorted(G),k)
+                                    if not any(e<=set(subset) for e in premises))
+                        expected=sum(w[i] for i in G)-optimum
+                    else:
+                        expected=sum(sorted(w[i] for i in G)[:len(G)-rhs])
+                    if type(loss) is not int or loss!=expected:
+                        raise ValueError("false synthesized deduction")
+                    cap-=loss
                 elif typ == "edge":
                     if G not in residual: raise ValueError("false edge packing")
                     cap -= min(w[i] for i in G)
