@@ -93,6 +93,9 @@ def assess_database(db: Path, engine: CertifiedEpistemicEngine, output: Path, *,
         raise FileExistsError("choose a new output directory; no overwrite")
     rows,pending=read_snapshot(db)
     output.mkdir(parents=True)
+    # Freeze input before the first expensive proof; H24 may keep appending.
+    (output/"snapshot.json").write_text(json.dumps({"rows":rows,"pending_excluded":pending,
+                                                     "source_snapshot_sha256":digest(canonical(rows))},indent=2)+"\n")
     records=[]; jobs={"parity":[],"witness":[]}
     start=time.monotonic()
     for i,row in enumerate(rows):
@@ -100,9 +103,15 @@ def assess_database(db: Path, engine: CertifiedEpistemicEngine, output: Path, *,
         p=typed_candidate(row,max_witness) if ok else None
         r=dict(index=i,source=row,python_witness_valid=ok,typed_problem=p,
                result={"status":"ABSTAIN","lean_verified":False,
-                       "reason":"invalid stored row" if not ok else "witness exceeds configured kernel budget"})
+                       "reason":"invalid stored row" if not ok else ("awaiting formal verification" if p else "witness exceeds configured kernel budget")})
         records.append(r)
         if p:jobs["parity" if p["kind"]=="modular_parity" else "witness"].append((i,p))
+    def checkpoint():
+        target=output/"records.partial.json"
+        tmp=output/"records.partial.tmp"
+        tmp.write_text(json.dumps(records,indent=2)+"\n")
+        tmp.replace(target)
+    checkpoint()
     def run_group(batch, label: str):
         result=engine.assess_many([p for _,p in batch],source_path=output/f"{label}.lean",
                                   audit_path=output/f"{label}.audit.json")
@@ -115,6 +124,7 @@ def assess_database(db: Path, engine: CertifiedEpistemicEngine, output: Path, *,
             run_group(batch[mid:],label+"_b")
         else:
             for (i,p),d in zip(batch,result):records[i]["result"]=d
+            checkpoint()
     for group,items in jobs.items():
         for j in range(0,len(items),batch_size):
             label=f"{group}_{j//batch_size:03d}"
@@ -134,6 +144,7 @@ def assess_database(db: Path, engine: CertifiedEpistemicEngine, output: Path, *,
     (output/"records.json").write_text(json.dumps(records,indent=2)+"\n")
     summary["records_sha256"]=hashlib.sha256((output/"records.json").read_bytes()).hexdigest()
     (output/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")
+    (output/"records.partial.json").unlink()
     return summary
 
 def main():

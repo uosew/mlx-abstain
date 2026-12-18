@@ -71,3 +71,45 @@ The adapter can be run after each future H24 checkpoint. It does not change
 the existing hourly automation schedule or concurrently write to its
 database. Raw database rows and the full proof archive remain separate
 from the Git repository; only summary results are published here.
+
+## Measured checkpoint — 2026-12-18
+
+The first consistent database view had 1,412 rows. H24 continued to run
+while Lean checked the proofs, so the final checkpoint refreshed the
+read-only view (1,427 rows) and matched each previously kernel-verified
+theorem **byte for byte** against the freshly compiled typed problem.
+Every reused source hash and permitted axiom report was checked; no
+unchecked or timed-out proof was promoted. The private evidence archive
+contains the exact input rows, certificates and successful/failed kernel
+logs; the repository contains only the aggregate JSON.
+
+| Family k | Exact maximum | Lower bound only | Abstain |
+|---:|---:|---:|---:|
+| 2 | 9 | 56 | 191 |
+| 3 | 300 | 27 | 173 |
+| 4 | 9 | 54 | 172 |
+| 5 | 318 | 27 | 91 |
+| Total | 636 | 164 | 627 |
+
+All 1,427 recorded witnesses passed independent Python validation; 1,104
+pending rows were excluded. There were 800 completed kernel-checked
+decisions, and all 636 exact maxima agreed with H24. The 164 lower bounds
+are not claims of maximality. For the current k=3 conjecture, 300 exact
+maxima agree and another 200 solver-reported maxima agree computationally
+(not certified maxima); no counterexample was observed. The universal odd
+case remains open in this audit.
+
+The 608 initial parity instances all passed. A 128-case witness batch
+timed out, then one 64-case half passed; its other half timed out. The
+published checkpoint only uses completed, verified batches. Future audits
+now persist the immutable snapshot before checking and atomically update
+partial records after each successful or abstained terminal batch, so
+interruptions cannot lose the recorded input or turn unfinished cases into
+certificates. No changes were made to H24's schedule or database.
+
+Tests: 7 new tests, 9 pre-existing epistemic tests; full repository suite
+121 passed, 2 skipped, and 38 pre-existing Apple Metal-dependent failures
+on Linux. The two targeted bridge/checkpoint tests were repeated after the
+checkpoint persistence change and passed. A wheel build confirmed that both
+Lean source files and the bridge are packaged. See
+`results/living_brain_audit_summary.json` for hashes and counts.

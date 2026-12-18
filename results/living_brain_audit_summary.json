@@ -1,0 +1,60 @@
+{
+  "rows": 1427,
+  "pending_excluded": 1104,
+  "source_snapshot_sha256": "eefacb2447017423f50ed104a8d67b153c53a3410be899f2949fe67dc16f560d",
+  "python_witness_valid": 1427,
+  "status_counts": {
+    "PROVEN_EXACT_MAXIMUM": 636,
+    "PROVEN_LOWER_BOUND": 164,
+    "ABSTAIN": 627
+  },
+  "exact_claim_agrees": 636,
+  "exact_claim_disagrees": 0,
+  "lean_verified": 800,
+  "by_family": {
+    "2": {
+      "PROVEN_EXACT_MAXIMUM": 9,
+      "PROVEN_LOWER_BOUND": 56,
+      "ABSTAIN": 191
+    },
+    "3": {
+      "PROVEN_EXACT_MAXIMUM": 300,
+      "PROVEN_LOWER_BOUND": 27,
+      "ABSTAIN": 173
+    },
+    "4": {
+      "PROVEN_EXACT_MAXIMUM": 9,
+      "PROVEN_LOWER_BOUND": 54,
+      "ABSTAIN": 172
+    },
+    "5": {
+      "PROVEN_EXACT_MAXIMUM": 318,
+      "PROVEN_LOWER_BOUND": 27,
+      "ABSTAIN": 91
+    }
+  },
+  "max_witness": 22,
+  "completed_batches": [
+    "parity_000.audit.json",
+    "parity_001.audit.json",
+    "parity_002.audit.json",
+    "parity_003.audit.json",
+    "parity_004.audit.json",
+    "witness_000.audit.json",
+    "witness_001_a.audit.json"
+  ],
+  "checkpoint": true,
+  "checkpoint_note": "Fresh read-only snapshot; reused already kernel-verified proof sources by exact regenerated theorem match. Unfinished cases abstain. Earlier snapshot had 1412 rows.",
+  "k3_conjecture": {
+    "counts": {
+      "exact_match": 300,
+      "computational_agreement_not_proof": 200
+    },
+    "counterexamples": [],
+    "universal_status": "ABSTAIN",
+    "probability_of_truth": null,
+    "reason": "Finite adaptive research results do not prove an unbounded conjecture or supply IID truth trials."
+  },
+  "iid_audit": false,
+  "records_sha256": "4477a3df157f53b098d66923ac28e166c5b5c7afc88a80c9e12ab85acbd4d194"
+}
