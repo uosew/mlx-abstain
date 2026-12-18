@@ -165,3 +165,37 @@ python -m benchmarks.fused
 ## Limitations
 
 95% is the nominal calibration level. Exact split-conformal guarantees require exchangeable trajectories. S01 and S02 are previously examined identification sessions with overlapping windows. No blind rollout was accessed. The model must encode its own lags and prevent future information entering the features. Runtime ratios refer to synchronized steady-state medians on tested shapes. See [measurements](REPORT.md), [horizons](results/horizons.png) and [anomaly curves](results/weak.png). The thermal example processes the bundled sample locally.
+
+## Experimental multisensor gate (development branch)
+
+The new MultiSensorGate separates an unreliable forecast from an equipment
+alarm. These are not interchangeable. CausalGate and MultiStepGate now
+accept min_energy=None to disable the fixed null-energy rejection for
+applications where near-zero predictions can be meaningful. Their defaults
+are unchanged. MultiSensorGate defaults to that opt-out and retains each
+channel's diagnostic reason code.
+
+    from mlx_abstain import MultiSensorGate
+    gate = MultiSensorGate(model, alarm_rate=0.05)
+    gate.fit(cal_x, cal_history, cal_target, training_rmse=training_rmse)
+    result = gate.batch(x, history)
+    # result["alarm"], result["abstain"], result["valid"], result["sensor_codes"]
+
+A model maps float32 [rows, features] to [rows, sensors]. Completed history
+has shape [batch, T, sensors]; inputs have T+1 rows and targets [batch,
+sensors]. The final feature row may predict the next observation; it is not
+used in the joint alarm score. The result includes point forecasts and
+marginal conformal half-widths. An invalid input is explicitly marked
+invalid and abstained; the absence of an alarm on an invalid row is not a
+healthy decision.
+
+For supervised maintenance or commissioning, explicitly call
+gate.recalibrate(cal_x, cal_history, cal_target, verified_healthy=True)
+only after independent confirmation of health and while keeping the model
+and preprocessing fixed. There is no automatic assimilation of faults.
+A nominal alarm_rate is not a guarantee under distribution shift or
+overlapping time windows.
+
+**Not ready for industrial deployment.** The exploratory SKAB results
+show substantial transfer failures and high false-alarm rates even with
+commissioning; see [industrial evaluation](INDUSTRIAL_REPORT.md).

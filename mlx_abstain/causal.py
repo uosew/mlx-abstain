@@ -29,7 +29,12 @@ class CausalGate:
     before calibration. Refit after changing weights or preprocessing.
     """
 
-    def __init__(self, model, confidence=0.95, *, contrast=True):
+    def __init__(self, model, confidence=0.95, *, contrast=True, min_energy=1.0):
+        import math
+
+        if min_energy is not None and (not math.isfinite(min_energy) or min_energy < 0):
+            raise ValueError("min_energy must be nonnegative or None")
+        self.min_energy = 0.0 if min_energy is None else float(min_energy)
         self.contrast = contrast
         if not 0 < confidence < 1:
             raise ValueError("invalid level")
@@ -105,6 +110,7 @@ class CausalGate:
         )
         self.limits = limits
         self.pool, self.shape, self.q = candidate.pool, x.shape[1:], q
+        self._generation = getattr(self, "_generation", 0) + 1
         return self
 
     def batch(self, x, history):
@@ -124,7 +130,7 @@ class CausalGate:
         code = mx.where(step, 3, 0)
         code = mx.where(hetero, 11, code)
         code = mx.where(impulse, 10, code)
-        code = mx.where(energy < 1, 2, code)
+        code = mx.where(energy < self.min_energy, 2, code)
         code = mx.where(~mx.isfinite(scale + energy + rho), 12, code)
         code = mx.where(
             ~mx.all(mx.isfinite(p), axis=1)
@@ -173,6 +179,7 @@ class CausalGate:
                 *self.limits,
                 self.reversal_limit,
                 self.pair_limit,
+                self.min_energy,
             ],
             dtype=mx.float32,
         )
@@ -183,8 +190,11 @@ class CausalGate:
             source=_SOURCE,
         )
         shape = self.shape
+        generation = self._generation
 
         def forward(x, history):
+            if self._generation != generation:
+                raise RuntimeError("rebuild Metal callable after refit")
             if x.shape[1:] != shape:
                 raise ValueError("shape mismatch")
             p = self._outputs(x, history)
@@ -246,11 +256,11 @@ float scale=sqrt((ess*mse/float(N)+32.f*config[0])/(ess+32.f));
 for(int j=0;j<H;j++){
     float value=p[(a+N)*H+j];
     prediction[i*H+j]=value;
-    width[(H==1?i:2*i)*H+j]=scale*config[H==1?1:7+j];
-    if constexpr(H>1) width[(i*2+1)*H+j]=scale*config[7+H+j];
+    width[(H==1?i:2*i)*H+j]=scale*config[H==1?1:8+j];
+    if constexpr(H>1) width[(i*2+1)*H+j]=scale*config[8+H+j];
     valid &= ((as_type<uint>(value)&0x7f800000u)!=0x7f800000u);
 }
 float power=energy/max(mse,1e-20f*float(N));
 bool bad=(as_type<uint>(scale+power+rho)&0x7f800000u)==0x7f800000u;
-code[i]=!valid?1:bad?12:power<1.f?2:spike?10:hetero?11:shift?3:0;
+code[i]=!valid?1:bad?12:power<config[7]?2:spike?10:hetero?11:shift?3:0;
 """

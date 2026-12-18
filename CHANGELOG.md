@@ -1,3 +1,7 @@
+# Unreleased (experimental)
+
+Configurable causal/multistep null-energy threshold (legacy default unchanged), native joint multisensor alarm separated from forecast abstention, explicit verified-healthy recalibration, and reproducible industrial evaluation. Metal configuration layout updated; hardware parity remains to be verified. No release or PyPI publication.
+
 # 0.4.0
 
 Added MultiStepGate with direct forecasts, per-step split calibration and simultaneous bands, a shared Metal path, conditional AR residual scoring and calibrated paired contrasts. The old one-step and harmonic profiles remain available.
