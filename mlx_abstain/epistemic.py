@@ -22,6 +22,7 @@ from typing import Any, Mapping
 
 LEAN_VERSION = "4.19.0"
 CORE = Path(__file__).with_name("epistemic_core.lean")
+MODULAR_CORE = Path(__file__).with_name("living_brain_core.lean")
 MAX_BATCH = 1000
 SAFE_AXIOMS = frozenset({"propext", "Quot.sound", "Classical.choice"})
 
@@ -198,12 +199,88 @@ def _audit(p: dict) -> Proposal:
     return Proposal(dict(status="STATISTICAL_GUARANTEE",**data),theorem)
 
 
+def _modular_parity(p: dict) -> Proposal:
+    fields(p, {"kind", "n", "b", "c", "claimed_max"})
+    n = nat(p["n"],lo=2,hi=100_000)
+    b,c = (nat(p[x],hi=n-1) for x in ("b","c"))
+    m = nat(p["claimed_max"],hi=n)
+    if n%2 or b%2!=1 or c%2:
+        return abstain("parity theorem hypotheses do not hold")
+    r=n//2
+    statement=f"""theorem {{name}} :
+      (oddResidues {r}).Sublist (List.range {n}) ∧
+      modularFree {n} 1 {b} {c} (oddResidues {r}) = true ∧
+      (oddResidues {r}).length = {r} ∧
+      (∀ xs : List Nat, xs.Sublist (List.range {n}) →
+          modularFree {n} 1 {b} {c} xs = true → xs.length ≤ {r}) := by
+      exact modular_even_odd_exact {r} {b} {c} (by decide) (by decide) (by decide)"""
+    return Proposal(dict(status="PROVEN_EXACT_MAXIMUM",n=n,a=1,b=b,c=c,claimed_max=m,
+                         lower_bound=r,upper_bound=r,claim_correct=m==r,
+                         witness_model="all odd residues, constructed by Lean",lean_verified=False,
+                         assumptions=["Positive even modulus, odd b and even c; repeated coordinates allowed."]),statement)
+
+
+def _modular(p: dict) -> Proposal:
+    """Verify a concrete Living Brain candidate, not an extrapolated theorem."""
+    fields(p, {"kind", "n", "a", "b", "c", "witness", "claimed_max"})
+    n = nat(p["n"], lo=1, hi=100_000)
+    a, b, c = (nat(p[x], hi=n-1) for x in ("a", "b", "c"))
+    m = nat(p["claimed_max"], hi=n)
+    raw = p["witness"]
+    if not isinstance(raw, list) or len(raw)>128:
+        return abstain("witness outside formal resource limit (128 residues)")
+    # Reject malformed encodings; do not silently deduplicate.
+    xs = [nat(x, hi=100_000) for x in raw]
+    valid = len(xs)==len(set(xs)) and all(x<n for x in xs)
+    ys = sorted(xs)
+    members=set(xs)
+    valid = valid and all((a*x+b*y+c)%n not in members for x in xs for y in xs)
+    term = str(ys)
+    args = f"{n} {a} {b} {c}"
+    data = dict(n=n, a=a, b=b, c=c, claimed_max=m, witness=ys,
+                witness_size=len(xs), lean_verified=False,
+                assumptions=["Residues modulo n, canonical increasing lists representing subsets; repeated coordinates allowed."])
+    spec = f"({term} : List Nat).Sublist (List.range {n}) ∧ modularFree {args} {term} = true"
+    if not valid:
+        return Proposal(dict(status="INVALID_WITNESS", **data), f"theorem {{name}} : ¬ ({spec}) := by decide")
+    lb = len(xs)
+    if a==1 and lb==n//2:
+        statement = (f"theorem {{name}} : ({spec}) ∧ ({term} : List Nat).length = {lb} ∧ "
+                     f"(∀ xs : List Nat, xs.Sublist (List.range {n}) → modularFree {args} xs = true → xs.length ≤ {lb}) := by\n"
+                     f"  refine ⟨by decide, by decide, ?_⟩\n"
+                     f"  exact modular_half_upper {n} {b} {c} (by decide)")
+        return Proposal(dict(status="PROVEN_EXACT_MAXIMUM", lower_bound=lb, upper_bound=lb,
+                             claim_correct=(m==lb), **data), statement)
+    # Exhaustive upper bound only in a bounded domain; independent of solver metadata.
+    if n <= 9:
+        from itertools import combinations
+        possible = any(all((a*x+b*y+c)%n not in zs for x in zs for y in zs)
+                       for k in range(lb+1,n+1) for z in combinations(range(n),k)
+                       for zs in [set(z)])
+        if not possible:
+            statement = (f"theorem {{name}} : ({spec}) ∧ ({term} : List Nat).length = {lb} ∧ "
+                         f"(∀ xs : List Nat, xs.Sublist (List.range {n}) → modularFree {args} xs = true → xs.length ≤ {lb}) := by\n"
+                         f"  refine ⟨by decide, by decide, ?_⟩\n"
+                         f"  exact modular_upper {args} {lb} (by decide)")
+            return Proposal(dict(status="PROVEN_EXACT_MAXIMUM", lower_bound=lb, upper_bound=lb,
+                                 claim_correct=(m==lb), **data), statement)
+    statement = f"theorem {{name}} : ({spec}) ∧ ({term} : List Nat).length = {lb}"
+    status = "PROVEN_LOWER_BOUND"
+    if lb > m:
+        status = "REFUTED_UPPER_BOUND"
+        statement += f" ∧ {m} < ({term} : List Nat).length"
+    return Proposal(dict(status=status, lower_bound=lb, upper_bound=None,
+                         claim_correct=False if lb>m else None, **data), statement+" := by decide")
+
+
 def propose(p: dict) -> Proposal:
     """Safe typed compiler; never treats text from a caller as Lean code."""
     try:
         if not isinstance(p,dict):return abstain("typed problem required")
         k=p.get("kind")
         if k=="arithmetic":return _integer(p)
+        if k=="modular_candidate":return _modular(p)
+        if k=="modular_parity":return _modular_parity(p)
         if k in ("partition","urn","independent_pair","dice","conditional"):return _finite(p)
         if k=="zero_failure_audit":return _audit(p)
         return abstain("unsupported or underdetermined claim")
@@ -235,6 +312,8 @@ class CertifiedEpistemicEngine:
             d=dict(pr.decision,problem_sha256=h,certificate=None)
             out.append(d)
         core=CORE.read_text()
+        modular=any(isinstance(p,dict) and p.get("kind") in ("modular_candidate","modular_parity") and pr.theorem for p,pr in zip(problems,proposals))
+        if modular:core+="\n"+MODULAR_CORE.read_text()
         names=[f"case_{i:04d}" for i,pr in enumerate(proposals) if pr.theorem]
         if not names:return out
         corps=[core,"\nnamespace Epistemic\n"]
@@ -273,6 +352,7 @@ class CertifiedEpistemicEngine:
                         raise RuntimeError("unapproved axiom in "+m[1]+": "+str(axioms))
                     seen[m[1]]=sorted(axioms)
             expected=set(names)|{"mass_partition","good_power","path_power","zero_failure_bound"}
+            if modular:expected|={"modular_free_spec","subsets_complete","modular_upper","bounded_nodup_length","shift_injective","modular_half_upper","odd_residues_length","odd_residues_free","modular_even_odd_exact"}
             if not expected<=seen.keys():raise RuntimeError("missing theorem axiom audit")
             report["verified"]=True
             report["axiom_audit"]=seen

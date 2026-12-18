@@ -21,7 +21,7 @@ industrial = ["pandas>=2", "scikit-learn>=1.3"]
 [tool.setuptools]
 packages = ["mlx_abstain"]
 [tool.setuptools.package-data]
-mlx_abstain = ["epistemic_core.lean"]
+mlx_abstain = ["epistemic_core.lean", "living_brain_core.lean"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

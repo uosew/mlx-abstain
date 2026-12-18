@@ -329,3 +329,27 @@ On the repeated SKAB grouped evaluation, a supervised variant achieved
 FAR to 17.86%; the target is not guaranteed. See [regime report](REGIME_REPORT.md)
 and [grouped results](results/industrial_regimes.json). This is not a
 production safety system or an Apple GPU benchmark.
+
+### Living Brain H24 — formal combinatorial discovery audit
+
+The optional Certified Epistemic Engine can now read an existing Living Brain
+`modular_hunt.db` **without writing to it**. It distinguishes a checked
+witness (lower bound), a certified maximum, a refuted upper bound and
+abstention. Solver verification flags and agreement with a conjecture are
+not treated as proof or as IID statistical samples.
+
+```bash
+python -m mlx_abstain.living_brain \
+  --db /path/to/LivingBrain/modular_hunt.db \
+  --lean /path/to/lean \
+  --output living-brain-certificates
+```
+
+Lean proves the universal bound |A| ≤ floor(n/2) for the modular equation
+x + b*y + c = z, with repeated coordinates allowed. When n is positive
+and even, b is odd and c is even, the odd residues attain the bound,
+certifying the exact maximum for the entire family, without enumerating
+subsets. Small instances up to n=9 can also be proved by complete finite
+enumeration. Larger arbitrary instances require additional upper-bound
+proofs; a witness alone must not be interpreted as a maximum. See
+[LIVING_BRAIN_REPORT.md](LIVING_BRAIN_REPORT.md).
