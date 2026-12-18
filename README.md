@@ -53,6 +53,32 @@ when calibration finds no eligible threshold.
 Experimental equipment alarm functionality remains available as a separate
 application; it is not evidence that the forecast-abstention objective is met.
 
+## Experimental local-language-model abstention
+
+For generated answers, use the separate opt-in LanguageRiskGate; it does not
+replace the time-series forecast gates. Fit on labeled answer signals (such as
+token probability, margin, entropy and lexical evidence), then calibrate on
+disjoint labeled answers. Inference uses only those observable signals.
+
+```python
+from mlx_abstain import LanguageRiskGate
+
+gate = LanguageRiskGate(risk_target=0.05)
+gate.fit(risk_signals, risk_correct)
+gate.calibrate(cal_signals, cal_correct)
+decision = gate.batch(live_signals)
+# decision["accepted"] and decision["abstain"]
+```
+
+Install the native MLX runtime with `pip install -e '.[language]'`.
+For CPU benchmarking, the optional GGUF backend uses llama-cpp-python.
+The gate estimates answer-error risk, **not factual truth**; empirical
+calibration can fail after distribution shift. For explicit record lookups,
+verify_record_answer implements a strict deterministic evidence check, not
+general semantic verification. Nothing is accepted if no threshold qualifies.
+
+[Local-language-model evaluation, setup and limitations](LANGUAGE_ABSTENTION_REPORT.md).
+
 ## What happens 16 seconds ahead?
 
 A temperature forecast gets harder as you look further ahead. In our M4 sensor example, using the same one-step uncertainty estimate at every step covered **90.7%** of temperatures at one second and just **29.2%** at 16 seconds. Calibrating each step separately kept average coverage near the **95%** target.
