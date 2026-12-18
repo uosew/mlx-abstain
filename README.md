@@ -368,3 +368,25 @@ The command above accepts `--k3-theory` to apply the symbolic K3 gate
 to H24 rows. The complete conjectured upper bound remains open.
 See [K3_THEORY_REPORT.md](K3_THEORY_REPORT.md) for proof statements,
 reproducible tests, and limits.
+
+### Living Brain Meta-Evolution (experimental research)
+
+The opt-in `mlx_abstain.meta_evolution` module evolves typed algorithm
+policies for exact maximum-weight forbidden-hyperedge search. It combines
+branch selection, constructive heuristics, certified upper bounds and
+stopping policies; it stores candidate lineage in a hash-linked archive.
+A separate checker validates witnesses and exact-search certificates,
+and budget exhaustion produces abstention. The benchmark freezes a
+100-instance holdout, excludes one problem family from development,
+and compares the selected policy with two fixed policies under equal
+abstract work allowances. No Apple GPU or 7B inference is needed to
+run the model-independent engine.
+
+```sh
+python -m benchmarks.meta_evolution_100 all --out new-meta-run
+```
+
+See [META_EVOLUTION_REPORT.md](META_EVOLUTION_REPORT.md). A separate
+optional CPU-LLM proposal pilot is available in
+`benchmarks.meta_evolution_llm_pilot`; it measures policy selection, not
+model-alone mathematical discovery.

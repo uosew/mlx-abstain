@@ -1,0 +1,42 @@
+{
+  "original_score": 68.06647155390743,
+  "supplemented_score": 78.06647155390743,
+  "score_components": {
+    "certified_coverage": 36.4,
+    "worst_family_coverage": 11.0,
+    "paired_weak_improvement": 18.3,
+    "strong_baseline_work_reduction": 2.366471553907431,
+    "verification_and_archive": 10
+  },
+  "oracle_resolved": 100,
+  "conflicts_all_five_arms": [],
+  "arms": {
+    "baseline": {
+      "exact": 81,
+      "abstain": 19,
+      "work": 40834082
+    },
+    "strong": {
+      "exact": 89,
+      "abstain": 11,
+      "work": 28175844
+    },
+    "evolved": {
+      "exact": 91,
+      "abstain": 9,
+      "work": 26175524
+    },
+    "llm_no_archive": {
+      "exact": 81,
+      "abstain": 19,
+      "work": 40834082
+    },
+    "llm_archive": {
+      "exact": 84,
+      "abstain": 16,
+      "work": 32717698
+    }
+  },
+  "baseline_reproduced_by_llm_no_archive": true,
+  "note": "No solver or policy changed. Only external oracle timeout retried with 60s cap; solved in 5.34s."
+}

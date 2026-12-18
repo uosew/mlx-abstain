@@ -1,0 +1,145 @@
+{
+  "no_archive": {
+    "n": 100,
+    "exact": 81,
+    "abstain": 19,
+    "total_work": 40834082,
+    "total_nodes": 274339,
+    "seconds": 13.346406504992046,
+    "end_to_end_seconds": 31.108984537015203,
+    "verification_seconds": 17.486743946006754,
+    "by_family": {
+      "modular_equations": {
+        "n": 20,
+        "exact": 6,
+        "work": 21100143,
+        "seconds": 3.785503835999407
+      },
+      "integer_equations": {
+        "n": 20,
+        "exact": 19,
+        "work": 5526538,
+        "seconds": 1.5412362000060966
+      },
+      "weighted_graphs": {
+        "n": 20,
+        "exact": 20,
+        "work": 2000988,
+        "seconds": 1.039142676985648
+      },
+      "uniform_hypergraphs": {
+        "n": 20,
+        "exact": 16,
+        "work": 10905478,
+        "seconds": 6.057666380009323
+      },
+      "set_packing": {
+        "n": 20,
+        "exact": 20,
+        "work": 1300935,
+        "seconds": 0.922857411991572
+      }
+    }
+  },
+  "archive": {
+    "n": 100,
+    "exact": 84,
+    "abstain": 16,
+    "total_work": 32717698,
+    "total_nodes": 28587,
+    "seconds": 5.6960680940319435,
+    "end_to_end_seconds": 8.94504453601985,
+    "verification_seconds": 3.07783696999104,
+    "by_family": {
+      "modular_equations": {
+        "n": 20,
+        "exact": 5,
+        "work": 22797451,
+        "seconds": 3.2439386649930384
+      },
+      "integer_equations": {
+        "n": 20,
+        "exact": 20,
+        "work": 1568726,
+        "seconds": 0.3057094700052403
+      },
+      "weighted_graphs": {
+        "n": 20,
+        "exact": 20,
+        "work": 1255054,
+        "seconds": 0.25003378398832865
+      },
+      "uniform_hypergraphs": {
+        "n": 20,
+        "exact": 19,
+        "work": 5089866,
+        "seconds": 1.6049331400208757
+      },
+      "set_packing": {
+        "n": 20,
+        "exact": 20,
+        "work": 2006601,
+        "seconds": 0.2914530350244604
+      }
+    }
+  },
+  "paired": {
+    "wins": 57,
+    "ties": 15,
+    "losses": 28,
+    "solved_only_candidate": 4,
+    "solved_only_reference": 1,
+    "work_reduction": 0.19876494346071005
+  },
+  "proposals": {
+    "no_archive": {
+      "mode": "no_archive",
+      "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+      "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+      "policy": {
+        "branch": "degree",
+        "bound": "sum",
+        "greed": "single",
+        "direction": "include",
+        "frequency": 1
+      },
+      "policy_id": "96923cae3780d6d9",
+      "status": "VALID_POLICY",
+      "error": null,
+      "raw": "{\"branch\": \"degree\", \"bound\": \"sum\", \"greed\": \"single\", \"direction\": \"include\", \"frequency\": 1}",
+      "usage": {
+        "prompt_tokens": 197,
+        "completion_tokens": 34,
+        "total_tokens": 231
+      },
+      "load_seconds": 3.9878330569990794,
+      "proposal_seconds": 18.835674670001026,
+      "prompt_hash": "fc10dd9348fe8a4610bfd94cfe16bc3745ea4191d4386d801bd10a7b9b7a13ae"
+    },
+    "archive": {
+      "mode": "archive",
+      "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+      "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+      "policy": {
+        "branch": "degree",
+        "bound": "disjoint",
+        "greed": "single",
+        "direction": "include",
+        "frequency": 1
+      },
+      "policy_id": "07f00254708e8414",
+      "status": "VALID_POLICY",
+      "error": null,
+      "raw": "{\"branch\":\"degree\",\"bound\":\"disjoint\",\"greed\":\"single\",\"direction\":\"include\",\"frequency\":1}",
+      "usage": {
+        "prompt_tokens": 437,
+        "completion_tokens": 23,
+        "total_tokens": 460
+      },
+      "load_seconds": 3.564517470993451,
+      "proposal_seconds": 15.671302671005833,
+      "prompt_hash": "88eea713bb52398b148f9ddd68677e483d7beff0e34302f0743bb8f2fcb3e71c"
+    }
+  },
+  "scope": "Same 1.5B model selects a global policy, identical CPU search tools and 100 fixed tasks; no direct model-alone reasoning benchmark."
+}

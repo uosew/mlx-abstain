@@ -1,0 +1,195 @@
+{
+  "frozen_policy": {
+    "id": "55241b92d2fab967",
+    "policy": {
+      "branch": "hybrid",
+      "bound": "hybrid",
+      "greed": "single",
+      "direction": "include",
+      "frequency": 1
+    },
+    "train_score": [
+      19,
+      -5468551,
+      -4749
+    ],
+    "validation_score": [
+      11,
+      -4390866,
+      -5431
+    ],
+    "archive_hash": "2ef6b31ba6ecb3078c1f9eed25edd6126d69fc7107d5e551e26a983ea418fe74",
+    "shortlist": [
+      "96923cae3780d6d9",
+      "0ec97c811661cef2",
+      "b7dd233fb9737056",
+      "01c21cedb3e6c95f",
+      "8e1af80656946a13",
+      "55241b92d2fab967",
+      "3382a89446fa0f32",
+      "645f62e34001831e",
+      "89f112af9b3070a4",
+      "e47e11c9ccaae49b",
+      "eaf592b2753f0fd6",
+      "617fea417eb8adac",
+      "ff0a0acc22968216",
+      "267823154fbe8f02",
+      "1c79e5ef91160917",
+      "79486522f8f9ccaf",
+      "856194a8079f6178",
+      "1528f4d5bcdd257b"
+    ]
+  },
+  "arms": {
+    "baseline": {
+      "n": 100,
+      "exact": 81,
+      "abstain": 19,
+      "total_work": 40834082,
+      "total_nodes": 274339,
+      "seconds": 10.437157609972928,
+      "by_family": {
+        "modular_equations": {
+          "n": 20,
+          "exact": 6,
+          "work": 21100143,
+          "seconds": 3.534827984003641
+        },
+        "integer_equations": {
+          "n": 20,
+          "exact": 19,
+          "work": 5526538,
+          "seconds": 2.0425753539675497
+        },
+        "weighted_graphs": {
+          "n": 20,
+          "exact": 20,
+          "work": 2000988,
+          "seconds": 0.8148846839903854
+        },
+        "uniform_hypergraphs": {
+          "n": 20,
+          "exact": 16,
+          "work": 10905478,
+          "seconds": 3.816729522004607
+        },
+        "set_packing": {
+          "n": 20,
+          "exact": 20,
+          "work": 1300935,
+          "seconds": 0.22814006600674475
+        }
+      }
+    },
+    "strong": {
+      "n": 100,
+      "exact": 89,
+      "abstain": 11,
+      "total_work": 28175844,
+      "total_nodes": 25323,
+      "seconds": 6.7338435409692465,
+      "by_family": {
+        "modular_equations": {
+          "n": 20,
+          "exact": 9,
+          "work": 18652412,
+          "seconds": 2.8720665349901537
+        },
+        "integer_equations": {
+          "n": 20,
+          "exact": 20,
+          "work": 1685477,
+          "seconds": 0.48455969101632945
+        },
+        "weighted_graphs": {
+          "n": 20,
+          "exact": 20,
+          "work": 1476594,
+          "seconds": 0.4364514349872479
+        },
+        "uniform_hypergraphs": {
+          "n": 20,
+          "exact": 20,
+          "work": 4372915,
+          "seconds": 2.4541339409988723
+        },
+        "set_packing": {
+          "n": 20,
+          "exact": 20,
+          "work": 1988446,
+          "seconds": 0.48663193897664314
+        }
+      }
+    },
+    "evolved": {
+      "n": 100,
+      "exact": 91,
+      "abstain": 9,
+      "total_work": 26175524,
+      "total_nodes": 29649,
+      "seconds": 7.863734129983641,
+      "by_family": {
+        "modular_equations": {
+          "n": 20,
+          "exact": 11,
+          "work": 17507128,
+          "seconds": 3.743355438004073
+        },
+        "integer_equations": {
+          "n": 20,
+          "exact": 20,
+          "work": 1678951,
+          "seconds": 0.6125724849916878
+        },
+        "weighted_graphs": {
+          "n": 20,
+          "exact": 20,
+          "work": 1240706,
+          "seconds": 1.2133302389920573
+        },
+        "uniform_hypergraphs": {
+          "n": 20,
+          "exact": 20,
+          "work": 4518036,
+          "seconds": 1.913414599992393
+        },
+        "set_packing": {
+          "n": 20,
+          "exact": 20,
+          "work": 1230703,
+          "seconds": 0.3810613680034294
+        }
+      }
+    }
+  },
+  "vs_baseline": {
+    "wins": 87,
+    "ties": 9,
+    "losses": 4,
+    "solved_only_candidate": 10,
+    "solved_only_reference": 0,
+    "work_reduction": 0.35897851211642273
+  },
+  "vs_strong": {
+    "wins": 78,
+    "ties": 9,
+    "losses": 13,
+    "solved_only_candidate": 2,
+    "solved_only_reference": 0,
+    "work_reduction": 0.07099414661722292
+  },
+  "external_oracle_resolved": 99,
+  "oracle_conflicts": [],
+  "score_components": {
+    "certified_coverage": 36.4,
+    "worst_family_coverage": 11.0,
+    "paired_weak_improvement": 18.3,
+    "strong_baseline_work_reduction": 2.366471553907431,
+    "verification_and_archive": 0
+  },
+  "self_improvement_score": 68.06647155390743,
+  "target": 95,
+  "archive_candidates": 60,
+  "holdout_hash": "2f28773ebc4052c98357300bd1eb5d7dfe135798741a3ece6705c2f060e0ee07",
+  "notes": "No LLM comparison executed in this experiment; see report. Score is predefined engineering rubric, not an external benchmark standard."
+}
