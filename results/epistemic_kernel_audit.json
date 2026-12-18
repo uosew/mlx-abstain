@@ -1,0 +1,1059 @@
+{
+  "source_sha256": "cc2d8a06b71f64c0fcfea3e689352ae84fca98fcf1f87e8ec0e12261a9fff85d",
+  "core_sha256": "a00e25702e1e164d66ffcd34672fbb465aebe9ea272d8e25259877469e506f5c",
+  "expected_theorems": 421,
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "verified": true,
+  "error": null,
+  "kernel_exit_code": 0,
+  "kernel_stdout": "'Epistemic.mass_partition' depends on axioms: [propext, Quot.sound]\n'Epistemic.good_power' depends on axioms: [propext]\n'Epistemic.path_power' depends on axioms: [propext]\n'Epistemic.zero_failure_bound' depends on axioms: [propext]\n'Epistemic.case_0000' does not depend on any axioms\n'Epistemic.case_0001' does not depend on any axioms\n'Epistemic.case_0002' depends on axioms: [propext]\n'Epistemic.case_0003' does not depend on any axioms\n'Epistemic.case_0004' does not depend on any axioms\n'Epistemic.case_0005' does not depend on any axioms\n'Epistemic.case_0006' does not depend on any axioms\n'Epistemic.case_0007' depends on axioms: [propext]\n'Epistemic.case_0008' does not depend on any axioms\n'Epistemic.case_0009' does not depend on any axioms\n'Epistemic.case_0010' does not depend on any axioms\n'Epistemic.case_0011' does not depend on any axioms\n'Epistemic.case_0012' depends on axioms: [propext]\n'Epistemic.case_0013' does not depend on any axioms\n'Epistemic.case_0014' does not depend on any axioms\n'Epistemic.case_0015' does not depend on any axioms\n'Epistemic.case_0016' does not depend on any axioms\n'Epistemic.case_0017' depends on axioms: [propext]\n'Epistemic.case_0018' does not depend on any axioms\n'Epistemic.case_0019' does not depend on any axioms\n'Epistemic.case_0020' does not depend on any axioms\n'Epistemic.case_0021' does not depend on any axioms\n'Epistemic.case_0022' depends on axioms: [propext]\n'Epistemic.case_0023' does not depend on any axioms\n'Epistemic.case_0024' does not depend on any axioms\n'Epistemic.case_0025' does not depend on any axioms\n'Epistemic.case_0026' does not depend on any axioms\n'Epistemic.case_0027' depends on axioms: [propext]\n'Epistemic.case_0028' does not depend on any axioms\n'Epistemic.case_0029' does not depend on any axioms\n'Epistemic.case_0030' does not depend on any axioms\n'Epistemic.case_0031' does not depend on any axioms\n'Epistemic.case_0032' depends on axioms: [propext]\n'Epistemic.case_0033' does not depend on any axioms\n'Epistemic.case_0034' does not depend on any axioms\n'Epistemic.case_0035' does not depend on any axioms\n'Epistemic.case_0036' does not depend on any axioms\n'Epistemic.case_0037' depends on axioms: [propext]\n'Epistemic.case_0038' does not depend on any axioms\n'Epistemic.case_0039' does not depend on any axioms\n'Epistemic.case_0040' does not depend on any axioms\n'Epistemic.case_0041' does not depend on any axioms\n'Epistemic.case_0042' depends on axioms: [propext]\n'Epistemic.case_0043' does not depend on any axioms\n'Epistemic.case_0044' does not depend on any axioms\n'Epistemic.case_0045' does not depend on any axioms\n'Epistemic.case_0046' does not depend on any axioms\n'Epistemic.case_0047' depends on axioms: [propext]\n'Epistemic.case_0048' does not depend on any axioms\n'Epistemic.case_0049' does not depend on any axioms\n'Epistemic.case_0050' does not depend on any axioms\n'Epistemic.case_0051' does not depend on any axioms\n'Epistemic.case_0052' depends on axioms: [propext]\n'Epistemic.case_0053' does not depend on any axioms\n'Epistemic.case_0054' does not depend on any axioms\n'Epistemic.case_0055' does not depend on any axioms\n'Epistemic.case_0056' does not depend on any axioms\n'Epistemic.case_0057' depends on axioms: [propext]\n'Epistemic.case_0058' does not depend on any axioms\n'Epistemic.case_0059' does not depend on any axioms\n'Epistemic.case_0060' does not depend on any axioms\n'Epistemic.case_0061' does not depend on any axioms\n'Epistemic.case_0062' depends on axioms: [propext]\n'Epistemic.case_0063' does not depend on any axioms\n'Epistemic.case_0064' does not depend on any axioms\n'Epistemic.case_0065' does not depend on any axioms\n'Epistemic.case_0066' does not depend on any axioms\n'Epistemic.case_0067' depends on axioms: [propext]\n'Epistemic.case_0068' does not depend on any axioms\n'Epistemic.case_0069' does not depend on any axioms\n'Epistemic.case_0070' does not depend on any axioms\n'Epistemic.case_0071' does not depend on any axioms\n'Epistemic.case_0072' depends on axioms: [propext]\n'Epistemic.case_0073' does not depend on any axioms\n'Epistemic.case_0074' does not depend on any axioms\n'Epistemic.case_0075' does not depend on any axioms\n'Epistemic.case_0076' does not depend on any axioms\n'Epistemic.case_0077' depends on axioms: [propext]\n'Epistemic.case_0078' does not depend on any axioms\n'Epistemic.case_0079' does not depend on any axioms\n'Epistemic.case_0080' does not depend on any axioms\n'Epistemic.case_0081' does not depend on any axioms\n'Epistemic.case_0082' depends on axioms: [propext]\n'Epistemic.case_0083' does not depend on any axioms\n'Epistemic.case_0084' does not depend on any axioms\n'Epistemic.case_0085' does not depend on any axioms\n'Epistemic.case_0086' does not depend on any axioms\n'Epistemic.case_0087' depends on axioms: [propext]\n'Epistemic.case_0088' does not depend on any axioms\n'Epistemic.case_0089' does not depend on any axioms\n'Epistemic.case_0090' does not depend on any axioms\n'Epistemic.case_0091' does not depend on any axioms\n'Epistemic.case_0092' depends on axioms: [propext]\n'Epistemic.case_0093' does not depend on any axioms\n'Epistemic.case_0094' does not depend on any axioms\n'Epistemic.case_0095' does not depend on any axioms\n'Epistemic.case_0096' does not depend on any axioms\n'Epistemic.case_0097' depends on axioms: [propext]\n'Epistemic.case_0098' does not depend on any axioms\n'Epistemic.case_0099' does not depend on any axioms\n'Epistemic.case_0100' depends on axioms: [propext]\n'Epistemic.case_0101' depends on axioms: [propext]\n'Epistemic.case_0102' depends on axioms: [propext]\n'Epistemic.case_0103' depends on axioms: [propext]\n'Epistemic.case_0104' depends on axioms: [propext]\n'Epistemic.case_0105' depends on axioms: [propext]\n'Epistemic.case_0106' depends on axioms: [propext]\n'Epistemic.case_0107' depends on axioms: [propext]\n'Epistemic.case_0108' depends on axioms: [propext]\n'Epistemic.case_0109' depends on axioms: [propext]\n'Epistemic.case_0110' depends on axioms: [propext]\n'Epistemic.case_0111' depends on axioms: [propext]\n'Epistemic.case_0112' depends on axioms: [propext]\n'Epistemic.case_0113' depends on axioms: [propext]\n'Epistemic.case_0114' depends on axioms: [propext]\n'Epistemic.case_0115' depends on axioms: [propext]\n'Epistemic.case_0116' depends on axioms: [propext]\n'Epistemic.case_0117' depends on axioms: [propext]\n'Epistemic.case_0118' depends on axioms: [propext]\n'Epistemic.case_0119' depends on axioms: [propext]\n'Epistemic.case_0120' depends on axioms: [propext]\n'Epistemic.case_0121' depends on axioms: [propext]\n'Epistemic.case_0122' depends on axioms: [propext]\n'Epistemic.case_0123' depends on axioms: [propext]\n'Epistemic.case_0124' depends on axioms: [propext]\n'Epistemic.case_0125' depends on axioms: [propext]\n'Epistemic.case_0126' depends on axioms: [propext]\n'Epistemic.case_0127' depends on axioms: [propext]\n'Epistemic.case_0128' depends on axioms: [propext]\n'Epistemic.case_0129' depends on axioms: [propext]\n'Epistemic.case_0130' depends on axioms: [propext]\n'Epistemic.case_0131' depends on axioms: [propext]\n'Epistemic.case_0132' depends on axioms: [propext]\n'Epistemic.case_0133' depends on axioms: [propext]\n'Epistemic.case_0134' depends on axioms: [propext]\n'Epistemic.case_0135' depends on axioms: [propext]\n'Epistemic.case_0136' depends on axioms: [propext]\n'Epistemic.case_0137' depends on axioms: [propext]\n'Epistemic.case_0138' depends on axioms: [propext]\n'Epistemic.case_0139' depends on axioms: [propext]\n'Epistemic.case_0140' depends on axioms: [propext]\n'Epistemic.case_0141' depends on axioms: [propext]\n'Epistemic.case_0142' depends on axioms: [propext]\n'Epistemic.case_0143' depends on axioms: [propext]\n'Epistemic.case_0144' depends on axioms: [propext]\n'Epistemic.case_0145' depends on axioms: [propext]\n'Epistemic.case_0146' depends on axioms: [propext]\n'Epistemic.case_0147' depends on axioms: [propext]\n'Epistemic.case_0148' depends on axioms: [propext]\n'Epistemic.case_0149' depends on axioms: [propext]\n'Epistemic.case_0150' depends on axioms: [propext]\n'Epistemic.case_0151' depends on axioms: [propext]\n'Epistemic.case_0152' depends on axioms: [propext]\n'Epistemic.case_0153' depends on axioms: [propext]\n'Epistemic.case_0154' depends on axioms: [propext]\n'Epistemic.case_0155' depends on axioms: [propext]\n'Epistemic.case_0156' depends on axioms: [propext]\n'Epistemic.case_0157' depends on axioms: [propext]\n'Epistemic.case_0158' depends on axioms: [propext]\n'Epistemic.case_0159' depends on axioms: [propext]\n'Epistemic.case_0160' depends on axioms: [propext]\n'Epistemic.case_0161' depends on axioms: [propext]\n'Epistemic.case_0162' depends on axioms: [propext]\n'Epistemic.case_0163' depends on axioms: [propext]\n'Epistemic.case_0164' depends on axioms: [propext]\n'Epistemic.case_0165' depends on axioms: [propext]\n'Epistemic.case_0166' depends on axioms: [propext]\n'Epistemic.case_0167' depends on axioms: [propext]\n'Epistemic.case_0168' depends on axioms: [propext]\n'Epistemic.case_0169' depends on axioms: [propext]\n'Epistemic.case_0170' depends on axioms: [propext]\n'Epistemic.case_0171' depends on axioms: [propext]\n'Epistemic.case_0172' depends on axioms: [propext]\n'Epistemic.case_0173' depends on axioms: [propext]\n'Epistemic.case_0174' depends on axioms: [propext]\n'Epistemic.case_0175' depends on axioms: [propext]\n'Epistemic.case_0176' depends on axioms: [propext]\n'Epistemic.case_0177' depends on axioms: [propext]\n'Epistemic.case_0178' depends on axioms: [propext]\n'Epistemic.case_0179' depends on axioms: [propext]\n'Epistemic.case_0180' depends on axioms: [propext]\n'Epistemic.case_0181' depends on axioms: [propext]\n'Epistemic.case_0182' depends on axioms: [propext]\n'Epistemic.case_0183' depends on axioms: [propext]\n'Epistemic.case_0184' depends on axioms: [propext]\n'Epistemic.case_0185' depends on axioms: [propext]\n'Epistemic.case_0186' depends on axioms: [propext]\n'Epistemic.case_0187' depends on axioms: [propext]\n'Epistemic.case_0188' depends on axioms: [propext]\n'Epistemic.case_0189' depends on axioms: [propext]\n'Epistemic.case_0190' depends on axioms: [propext]\n'Epistemic.case_0191' depends on axioms: [propext]\n'Epistemic.case_0192' depends on axioms: [propext]\n'Epistemic.case_0193' depends on axioms: [propext]\n'Epistemic.case_0194' depends on axioms: [propext]\n'Epistemic.case_0195' depends on axioms: [propext]\n'Epistemic.case_0196' depends on axioms: [propext]\n'Epistemic.case_0197' depends on axioms: [propext]\n'Epistemic.case_0198' depends on axioms: [propext]\n'Epistemic.case_0199' depends on axioms: [propext]\n'Epistemic.case_0200' depends on axioms: [propext]\n'Epistemic.case_0201' depends on axioms: [propext]\n'Epistemic.case_0202' depends on axioms: [propext]\n'Epistemic.case_0203' depends on axioms: [propext]\n'Epistemic.case_0204' depends on axioms: [propext]\n'Epistemic.case_0205' depends on axioms: [propext]\n'Epistemic.case_0206' depends on axioms: [propext]\n'Epistemic.case_0207' depends on axioms: [propext]\n'Epistemic.case_0208' depends on axioms: [propext]\n'Epistemic.case_0209' depends on axioms: [propext]\n'Epistemic.case_0210' depends on axioms: [propext]\n'Epistemic.case_0211' depends on axioms: [propext]\n'Epistemic.case_0212' depends on axioms: [propext]\n'Epistemic.case_0213' depends on axioms: [propext]\n'Epistemic.case_0214' depends on axioms: [propext]\n'Epistemic.case_0215' depends on axioms: [propext]\n'Epistemic.case_0216' depends on axioms: [propext]\n'Epistemic.case_0217' depends on axioms: [propext]\n'Epistemic.case_0218' depends on axioms: [propext]\n'Epistemic.case_0219' depends on axioms: [propext]\n'Epistemic.case_0220' depends on axioms: [propext]\n'Epistemic.case_0221' depends on axioms: [propext]\n'Epistemic.case_0222' depends on axioms: [propext]\n'Epistemic.case_0223' depends on axioms: [propext]\n'Epistemic.case_0224' depends on axioms: [propext]\n'Epistemic.case_0225' depends on axioms: [propext]\n'Epistemic.case_0226' depends on axioms: [propext]\n'Epistemic.case_0227' depends on axioms: [propext]\n'Epistemic.case_0228' depends on axioms: [propext]\n'Epistemic.case_0229' depends on axioms: [propext]\n'Epistemic.case_0230' depends on axioms: [propext]\n'Epistemic.case_0231' depends on axioms: [propext]\n'Epistemic.case_0232' depends on axioms: [propext]\n'Epistemic.case_0233' depends on axioms: [propext]\n'Epistemic.case_0234' depends on axioms: [propext]\n'Epistemic.case_0235' depends on axioms: [propext]\n'Epistemic.case_0236' depends on axioms: [propext]\n'Epistemic.case_0237' depends on axioms: [propext]\n'Epistemic.case_0238' depends on axioms: [propext]\n'Epistemic.case_0239' depends on axioms: [propext]\n'Epistemic.case_0240' depends on axioms: [propext]\n'Epistemic.case_0241' depends on axioms: [propext]\n'Epistemic.case_0242' depends on axioms: [propext]\n'Epistemic.case_0243' depends on axioms: [propext]\n'Epistemic.case_0244' depends on axioms: [propext]\n'Epistemic.case_0245' depends on axioms: [propext]\n'Epistemic.case_0246' depends on axioms: [propext]\n'Epistemic.case_0247' depends on axioms: [propext]\n'Epistemic.case_0248' depends on axioms: [propext]\n'Epistemic.case_0249' depends on axioms: [propext]\n'Epistemic.case_0250' depends on axioms: [propext]\n'Epistemic.case_0251' depends on axioms: [propext]\n'Epistemic.case_0252' depends on axioms: [propext]\n'Epistemic.case_0253' depends on axioms: [propext]\n'Epistemic.case_0254' depends on axioms: [propext]\n'Epistemic.case_0255' depends on axioms: [propext]\n'Epistemic.case_0256' depends on axioms: [propext]\n'Epistemic.case_0257' depends on axioms: [propext]\n'Epistemic.case_0258' depends on axioms: [propext]\n'Epistemic.case_0259' depends on axioms: [propext]\n'Epistemic.case_0260' depends on axioms: [propext]\n'Epistemic.case_0261' depends on axioms: [propext]\n'Epistemic.case_0262' depends on axioms: [propext]\n'Epistemic.case_0263' depends on axioms: [propext]\n'Epistemic.case_0264' depends on axioms: [propext]\n'Epistemic.case_0265' depends on axioms: [propext]\n'Epistemic.case_0266' depends on axioms: [propext]\n'Epistemic.case_0267' depends on axioms: [propext]\n'Epistemic.case_0268' depends on axioms: [propext]\n'Epistemic.case_0269' depends on axioms: [propext]\n'Epistemic.case_0270' depends on axioms: [propext]\n'Epistemic.case_0271' depends on axioms: [propext]\n'Epistemic.case_0272' depends on axioms: [propext]\n'Epistemic.case_0273' depends on axioms: [propext]\n'Epistemic.case_0274' depends on axioms: [propext]\n'Epistemic.case_0275' depends on axioms: [propext]\n'Epistemic.case_0276' depends on axioms: [propext]\n'Epistemic.case_0277' depends on axioms: [propext]\n'Epistemic.case_0278' depends on axioms: [propext]\n'Epistemic.case_0279' depends on axioms: [propext]\n'Epistemic.case_0280' depends on axioms: [propext]\n'Epistemic.case_0281' depends on axioms: [propext]\n'Epistemic.case_0282' depends on axioms: [propext]\n'Epistemic.case_0283' depends on axioms: [propext]\n'Epistemic.case_0284' depends on axioms: [propext]\n'Epistemic.case_0285' depends on axioms: [propext]\n'Epistemic.case_0286' depends on axioms: [propext]\n'Epistemic.case_0287' depends on axioms: [propext]\n'Epistemic.case_0288' depends on axioms: [propext]\n'Epistemic.case_0289' depends on axioms: [propext]\n'Epistemic.case_0290' depends on axioms: [propext]\n'Epistemic.case_0291' depends on axioms: [propext]\n'Epistemic.case_0292' depends on axioms: [propext]\n'Epistemic.case_0293' depends on axioms: [propext]\n'Epistemic.case_0294' depends on axioms: [propext]\n'Epistemic.case_0295' depends on axioms: [propext]\n'Epistemic.case_0296' depends on axioms: [propext]\n'Epistemic.case_0297' depends on axioms: [propext]\n'Epistemic.case_0298' depends on axioms: [propext]\n'Epistemic.case_0299' depends on axioms: [propext]\n'Epistemic.case_0300' depends on axioms: [propext]\n'Epistemic.case_0301' depends on axioms: [propext]\n'Epistemic.case_0302' depends on axioms: [propext]\n'Epistemic.case_0303' depends on axioms: [propext]\n'Epistemic.case_0304' depends on axioms: [propext]\n'Epistemic.case_0305' depends on axioms: [propext]\n'Epistemic.case_0306' depends on axioms: [propext]\n'Epistemic.case_0307' depends on axioms: [propext]\n'Epistemic.case_0308' depends on axioms: [propext]\n'Epistemic.case_0309' depends on axioms: [propext]\n'Epistemic.case_0310' depends on axioms: [propext]\n'Epistemic.case_0311' depends on axioms: [propext]\n'Epistemic.case_0312' depends on axioms: [propext]\n'Epistemic.case_0313' depends on axioms: [propext]\n'Epistemic.case_0314' depends on axioms: [propext]\n'Epistemic.case_0315' depends on axioms: [propext]\n'Epistemic.case_0316' depends on axioms: [propext]\n'Epistemic.case_0317' depends on axioms: [propext]\n'Epistemic.case_0318' depends on axioms: [propext]\n'Epistemic.case_0319' depends on axioms: [propext]\n'Epistemic.case_0320' depends on axioms: [propext]\n'Epistemic.case_0321' depends on axioms: [propext]\n'Epistemic.case_0322' depends on axioms: [propext]\n'Epistemic.case_0323' depends on axioms: [propext]\n'Epistemic.case_0324' depends on axioms: [propext]\n'Epistemic.case_0325' depends on axioms: [propext]\n'Epistemic.case_0326' depends on axioms: [propext]\n'Epistemic.case_0327' depends on axioms: [propext]\n'Epistemic.case_0328' depends on axioms: [propext]\n'Epistemic.case_0329' depends on axioms: [propext]\n'Epistemic.case_0330' depends on axioms: [propext]\n'Epistemic.case_0331' depends on axioms: [propext]\n'Epistemic.case_0332' depends on axioms: [propext]\n'Epistemic.case_0333' depends on axioms: [propext]\n'Epistemic.case_0334' depends on axioms: [propext]\n'Epistemic.case_0335' depends on axioms: [propext]\n'Epistemic.case_0336' depends on axioms: [propext]\n'Epistemic.case_0337' depends on axioms: [propext]\n'Epistemic.case_0338' depends on axioms: [propext]\n'Epistemic.case_0339' depends on axioms: [propext]\n'Epistemic.case_0340' depends on axioms: [propext]\n'Epistemic.case_0341' depends on axioms: [propext]\n'Epistemic.case_0342' depends on axioms: [propext]\n'Epistemic.case_0343' depends on axioms: [propext]\n'Epistemic.case_0344' depends on axioms: [propext]\n'Epistemic.case_0345' depends on axioms: [propext]\n'Epistemic.case_0346' depends on axioms: [propext]\n'Epistemic.case_0347' depends on axioms: [propext]\n'Epistemic.case_0348' depends on axioms: [propext]\n'Epistemic.case_0349' depends on axioms: [propext]\n'Epistemic.case_0350' does not depend on any axioms\n'Epistemic.case_0351' depends on axioms: [propext]\n'Epistemic.case_0352' depends on axioms: [propext]\n'Epistemic.case_0353' depends on axioms: [propext]\n'Epistemic.case_0354' does not depend on any axioms\n'Epistemic.case_0355' depends on axioms: [propext]\n/tmp/epistemic-kk0gtf55/Certificate.lean:851:2: warning: exponent 304 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold\n'Epistemic.case_0356' depends on axioms: [propext]\n'Epistemic.case_0357' does not depend on any axioms\n'Epistemic.case_0358' does not depend on any axioms\n'Epistemic.case_0359' depends on axioms: [propext]\n'Epistemic.case_0360' depends on axioms: [propext]\n'Epistemic.case_0361' depends on axioms: [propext]\n'Epistemic.case_0362' depends on axioms: [propext]\n'Epistemic.case_0363' does not depend on any axioms\n'Epistemic.case_0364' depends on axioms: [propext]\n'Epistemic.case_0365' depends on axioms: [propext]\n'Epistemic.case_0366' does not depend on any axioms\n'Epistemic.case_0367' does not depend on any axioms\n/tmp/epistemic-kk0gtf55/Certificate.lean:899:56: warning: exponent 378 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold\n'Epistemic.case_0368' does not depend on any axioms\n'Epistemic.case_0369' depends on axioms: [propext]\n'Epistemic.case_0370' depends on axioms: [propext]\n'Epistemic.case_0371' does not depend on any axioms\n/tmp/epistemic-kk0gtf55/Certificate.lean:915:57: warning: exponent 451 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold\n'Epistemic.case_0372' does not depend on any axioms\n'Epistemic.case_0373' depends on axioms: [propext]\n'Epistemic.case_0374' depends on axioms: [propext]\n'Epistemic.case_0375' depends on axioms: [propext]\n'Epistemic.case_0376' does not depend on any axioms\n'Epistemic.case_0377' does not depend on any axioms\n/tmp/epistemic-kk0gtf55/Certificate.lean:939:57: warning: exponent 439 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold\n'Epistemic.case_0378' does not depend on any axioms\n'Epistemic.case_0379' does not depend on any axioms\n/tmp/epistemic-kk0gtf55/Certificate.lean:943:56: warning: exponent 281 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold\n'Epistemic.case_0380' does not depend on any axioms\n'Epistemic.case_0381' does not depend on any axioms\n'Epistemic.case_0382' does not depend on any axioms\n'Epistemic.case_0383' depends on axioms: [propext]\n'Epistemic.case_0384' does not depend on any axioms\n'Epistemic.case_0385' depends on axioms: [propext]\n'Epistemic.case_0386' depends on axioms: [propext]\n'Epistemic.case_0387' depends on axioms: [propext]\n'Epistemic.case_0388' depends on axioms: [propext]\n'Epistemic.case_0389' depends on axioms: [propext]\n/tmp/epistemic-kk0gtf55/Certificate.lean:987:56: warning: exponent 373 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold\n'Epistemic.case_0390' does not depend on any axioms\n'Epistemic.case_0391' does not depend on any axioms\n'Epistemic.case_0392' depends on axioms: [propext]\n'Epistemic.case_0393' depends on axioms: [propext]\n/tmp/epistemic-kk0gtf55/Certificate.lean:1003:57: warning: exponent 449 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold\n'Epistemic.case_0394' does not depend on any axioms\n'Epistemic.case_0395' does not depend on any axioms\n'Epistemic.case_0396' does not depend on any axioms\n'Epistemic.case_0397' does not depend on any axioms\n'Epistemic.case_0398' depends on axioms: [propext]\n'Epistemic.case_0399' depends on axioms: [propext]\n'Epistemic.case_0400' does not depend on any axioms\n'Epistemic.case_0401' does not depend on any axioms\n'Epistemic.case_0402' depends on axioms: [propext]\n'Epistemic.case_0403' does not depend on any axioms\n'Epistemic.case_0404' does not depend on any axioms\n'Epistemic.case_0405' does not depend on any axioms\n'Epistemic.case_0406' depends on axioms: [propext]\n/tmp/epistemic-kk0gtf55/Certificate.lean:1045:56: warning: exponent 389 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold\n'Epistemic.case_0407' does not depend on any axioms\n'Epistemic.case_0408' depends on axioms: [propext]\n'Epistemic.case_0409' depends on axioms: [propext]\n'Epistemic.case_0410' depends on axioms: [propext]\n'Epistemic.case_0411' does not depend on any axioms\n'Epistemic.case_0413' depends on axioms: [propext]\n'Epistemic.case_0415' depends on axioms: [propext]\n'Epistemic.case_0417' depends on axioms: [propext]\n'Epistemic.case_0419' does not depend on any axioms\n/tmp/epistemic-kk0gtf55/Certificate.lean:1091:2: warning: exponent 397 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold\n'Epistemic.case_0421' depends on axioms: [propext]\n'Epistemic.case_0423' does not depend on any axioms\n'Epistemic.case_0425' does not depend on any axioms\n'Epistemic.case_0427' does not depend on any axioms\n'Epistemic.case_0429' depends on axioms: [propext]\n",
+  "kernel_stderr": "",
+  "axiom_audit": {
+    "mass_partition": [
+      "Quot.sound",
+      "propext"
+    ],
+    "good_power": [
+      "propext"
+    ],
+    "path_power": [
+      "propext"
+    ],
+    "zero_failure_bound": [
+      "propext"
+    ],
+    "case_0000": [],
+    "case_0001": [],
+    "case_0002": [
+      "propext"
+    ],
+    "case_0003": [],
+    "case_0004": [],
+    "case_0005": [],
+    "case_0006": [],
+    "case_0007": [
+      "propext"
+    ],
+    "case_0008": [],
+    "case_0009": [],
+    "case_0010": [],
+    "case_0011": [],
+    "case_0012": [
+      "propext"
+    ],
+    "case_0013": [],
+    "case_0014": [],
+    "case_0015": [],
+    "case_0016": [],
+    "case_0017": [
+      "propext"
+    ],
+    "case_0018": [],
+    "case_0019": [],
+    "case_0020": [],
+    "case_0021": [],
+    "case_0022": [
+      "propext"
+    ],
+    "case_0023": [],
+    "case_0024": [],
+    "case_0025": [],
+    "case_0026": [],
+    "case_0027": [
+      "propext"
+    ],
+    "case_0028": [],
+    "case_0029": [],
+    "case_0030": [],
+    "case_0031": [],
+    "case_0032": [
+      "propext"
+    ],
+    "case_0033": [],
+    "case_0034": [],
+    "case_0035": [],
+    "case_0036": [],
+    "case_0037": [
+      "propext"
+    ],
+    "case_0038": [],
+    "case_0039": [],
+    "case_0040": [],
+    "case_0041": [],
+    "case_0042": [
+      "propext"
+    ],
+    "case_0043": [],
+    "case_0044": [],
+    "case_0045": [],
+    "case_0046": [],
+    "case_0047": [
+      "propext"
+    ],
+    "case_0048": [],
+    "case_0049": [],
+    "case_0050": [],
+    "case_0051": [],
+    "case_0052": [
+      "propext"
+    ],
+    "case_0053": [],
+    "case_0054": [],
+    "case_0055": [],
+    "case_0056": [],
+    "case_0057": [
+      "propext"
+    ],
+    "case_0058": [],
+    "case_0059": [],
+    "case_0060": [],
+    "case_0061": [],
+    "case_0062": [
+      "propext"
+    ],
+    "case_0063": [],
+    "case_0064": [],
+    "case_0065": [],
+    "case_0066": [],
+    "case_0067": [
+      "propext"
+    ],
+    "case_0068": [],
+    "case_0069": [],
+    "case_0070": [],
+    "case_0071": [],
+    "case_0072": [
+      "propext"
+    ],
+    "case_0073": [],
+    "case_0074": [],
+    "case_0075": [],
+    "case_0076": [],
+    "case_0077": [
+      "propext"
+    ],
+    "case_0078": [],
+    "case_0079": [],
+    "case_0080": [],
+    "case_0081": [],
+    "case_0082": [
+      "propext"
+    ],
+    "case_0083": [],
+    "case_0084": [],
+    "case_0085": [],
+    "case_0086": [],
+    "case_0087": [
+      "propext"
+    ],
+    "case_0088": [],
+    "case_0089": [],
+    "case_0090": [],
+    "case_0091": [],
+    "case_0092": [
+      "propext"
+    ],
+    "case_0093": [],
+    "case_0094": [],
+    "case_0095": [],
+    "case_0096": [],
+    "case_0097": [
+      "propext"
+    ],
+    "case_0098": [],
+    "case_0099": [],
+    "case_0100": [
+      "propext"
+    ],
+    "case_0101": [
+      "propext"
+    ],
+    "case_0102": [
+      "propext"
+    ],
+    "case_0103": [
+      "propext"
+    ],
+    "case_0104": [
+      "propext"
+    ],
+    "case_0105": [
+      "propext"
+    ],
+    "case_0106": [
+      "propext"
+    ],
+    "case_0107": [
+      "propext"
+    ],
+    "case_0108": [
+      "propext"
+    ],
+    "case_0109": [
+      "propext"
+    ],
+    "case_0110": [
+      "propext"
+    ],
+    "case_0111": [
+      "propext"
+    ],
+    "case_0112": [
+      "propext"
+    ],
+    "case_0113": [
+      "propext"
+    ],
+    "case_0114": [
+      "propext"
+    ],
+    "case_0115": [
+      "propext"
+    ],
+    "case_0116": [
+      "propext"
+    ],
+    "case_0117": [
+      "propext"
+    ],
+    "case_0118": [
+      "propext"
+    ],
+    "case_0119": [
+      "propext"
+    ],
+    "case_0120": [
+      "propext"
+    ],
+    "case_0121": [
+      "propext"
+    ],
+    "case_0122": [
+      "propext"
+    ],
+    "case_0123": [
+      "propext"
+    ],
+    "case_0124": [
+      "propext"
+    ],
+    "case_0125": [
+      "propext"
+    ],
+    "case_0126": [
+      "propext"
+    ],
+    "case_0127": [
+      "propext"
+    ],
+    "case_0128": [
+      "propext"
+    ],
+    "case_0129": [
+      "propext"
+    ],
+    "case_0130": [
+      "propext"
+    ],
+    "case_0131": [
+      "propext"
+    ],
+    "case_0132": [
+      "propext"
+    ],
+    "case_0133": [
+      "propext"
+    ],
+    "case_0134": [
+      "propext"
+    ],
+    "case_0135": [
+      "propext"
+    ],
+    "case_0136": [
+      "propext"
+    ],
+    "case_0137": [
+      "propext"
+    ],
+    "case_0138": [
+      "propext"
+    ],
+    "case_0139": [
+      "propext"
+    ],
+    "case_0140": [
+      "propext"
+    ],
+    "case_0141": [
+      "propext"
+    ],
+    "case_0142": [
+      "propext"
+    ],
+    "case_0143": [
+      "propext"
+    ],
+    "case_0144": [
+      "propext"
+    ],
+    "case_0145": [
+      "propext"
+    ],
+    "case_0146": [
+      "propext"
+    ],
+    "case_0147": [
+      "propext"
+    ],
+    "case_0148": [
+      "propext"
+    ],
+    "case_0149": [
+      "propext"
+    ],
+    "case_0150": [
+      "propext"
+    ],
+    "case_0151": [
+      "propext"
+    ],
+    "case_0152": [
+      "propext"
+    ],
+    "case_0153": [
+      "propext"
+    ],
+    "case_0154": [
+      "propext"
+    ],
+    "case_0155": [
+      "propext"
+    ],
+    "case_0156": [
+      "propext"
+    ],
+    "case_0157": [
+      "propext"
+    ],
+    "case_0158": [
+      "propext"
+    ],
+    "case_0159": [
+      "propext"
+    ],
+    "case_0160": [
+      "propext"
+    ],
+    "case_0161": [
+      "propext"
+    ],
+    "case_0162": [
+      "propext"
+    ],
+    "case_0163": [
+      "propext"
+    ],
+    "case_0164": [
+      "propext"
+    ],
+    "case_0165": [
+      "propext"
+    ],
+    "case_0166": [
+      "propext"
+    ],
+    "case_0167": [
+      "propext"
+    ],
+    "case_0168": [
+      "propext"
+    ],
+    "case_0169": [
+      "propext"
+    ],
+    "case_0170": [
+      "propext"
+    ],
+    "case_0171": [
+      "propext"
+    ],
+    "case_0172": [
+      "propext"
+    ],
+    "case_0173": [
+      "propext"
+    ],
+    "case_0174": [
+      "propext"
+    ],
+    "case_0175": [
+      "propext"
+    ],
+    "case_0176": [
+      "propext"
+    ],
+    "case_0177": [
+      "propext"
+    ],
+    "case_0178": [
+      "propext"
+    ],
+    "case_0179": [
+      "propext"
+    ],
+    "case_0180": [
+      "propext"
+    ],
+    "case_0181": [
+      "propext"
+    ],
+    "case_0182": [
+      "propext"
+    ],
+    "case_0183": [
+      "propext"
+    ],
+    "case_0184": [
+      "propext"
+    ],
+    "case_0185": [
+      "propext"
+    ],
+    "case_0186": [
+      "propext"
+    ],
+    "case_0187": [
+      "propext"
+    ],
+    "case_0188": [
+      "propext"
+    ],
+    "case_0189": [
+      "propext"
+    ],
+    "case_0190": [
+      "propext"
+    ],
+    "case_0191": [
+      "propext"
+    ],
+    "case_0192": [
+      "propext"
+    ],
+    "case_0193": [
+      "propext"
+    ],
+    "case_0194": [
+      "propext"
+    ],
+    "case_0195": [
+      "propext"
+    ],
+    "case_0196": [
+      "propext"
+    ],
+    "case_0197": [
+      "propext"
+    ],
+    "case_0198": [
+      "propext"
+    ],
+    "case_0199": [
+      "propext"
+    ],
+    "case_0200": [
+      "propext"
+    ],
+    "case_0201": [
+      "propext"
+    ],
+    "case_0202": [
+      "propext"
+    ],
+    "case_0203": [
+      "propext"
+    ],
+    "case_0204": [
+      "propext"
+    ],
+    "case_0205": [
+      "propext"
+    ],
+    "case_0206": [
+      "propext"
+    ],
+    "case_0207": [
+      "propext"
+    ],
+    "case_0208": [
+      "propext"
+    ],
+    "case_0209": [
+      "propext"
+    ],
+    "case_0210": [
+      "propext"
+    ],
+    "case_0211": [
+      "propext"
+    ],
+    "case_0212": [
+      "propext"
+    ],
+    "case_0213": [
+      "propext"
+    ],
+    "case_0214": [
+      "propext"
+    ],
+    "case_0215": [
+      "propext"
+    ],
+    "case_0216": [
+      "propext"
+    ],
+    "case_0217": [
+      "propext"
+    ],
+    "case_0218": [
+      "propext"
+    ],
+    "case_0219": [
+      "propext"
+    ],
+    "case_0220": [
+      "propext"
+    ],
+    "case_0221": [
+      "propext"
+    ],
+    "case_0222": [
+      "propext"
+    ],
+    "case_0223": [
+      "propext"
+    ],
+    "case_0224": [
+      "propext"
+    ],
+    "case_0225": [
+      "propext"
+    ],
+    "case_0226": [
+      "propext"
+    ],
+    "case_0227": [
+      "propext"
+    ],
+    "case_0228": [
+      "propext"
+    ],
+    "case_0229": [
+      "propext"
+    ],
+    "case_0230": [
+      "propext"
+    ],
+    "case_0231": [
+      "propext"
+    ],
+    "case_0232": [
+      "propext"
+    ],
+    "case_0233": [
+      "propext"
+    ],
+    "case_0234": [
+      "propext"
+    ],
+    "case_0235": [
+      "propext"
+    ],
+    "case_0236": [
+      "propext"
+    ],
+    "case_0237": [
+      "propext"
+    ],
+    "case_0238": [
+      "propext"
+    ],
+    "case_0239": [
+      "propext"
+    ],
+    "case_0240": [
+      "propext"
+    ],
+    "case_0241": [
+      "propext"
+    ],
+    "case_0242": [
+      "propext"
+    ],
+    "case_0243": [
+      "propext"
+    ],
+    "case_0244": [
+      "propext"
+    ],
+    "case_0245": [
+      "propext"
+    ],
+    "case_0246": [
+      "propext"
+    ],
+    "case_0247": [
+      "propext"
+    ],
+    "case_0248": [
+      "propext"
+    ],
+    "case_0249": [
+      "propext"
+    ],
+    "case_0250": [
+      "propext"
+    ],
+    "case_0251": [
+      "propext"
+    ],
+    "case_0252": [
+      "propext"
+    ],
+    "case_0253": [
+      "propext"
+    ],
+    "case_0254": [
+      "propext"
+    ],
+    "case_0255": [
+      "propext"
+    ],
+    "case_0256": [
+      "propext"
+    ],
+    "case_0257": [
+      "propext"
+    ],
+    "case_0258": [
+      "propext"
+    ],
+    "case_0259": [
+      "propext"
+    ],
+    "case_0260": [
+      "propext"
+    ],
+    "case_0261": [
+      "propext"
+    ],
+    "case_0262": [
+      "propext"
+    ],
+    "case_0263": [
+      "propext"
+    ],
+    "case_0264": [
+      "propext"
+    ],
+    "case_0265": [
+      "propext"
+    ],
+    "case_0266": [
+      "propext"
+    ],
+    "case_0267": [
+      "propext"
+    ],
+    "case_0268": [
+      "propext"
+    ],
+    "case_0269": [
+      "propext"
+    ],
+    "case_0270": [
+      "propext"
+    ],
+    "case_0271": [
+      "propext"
+    ],
+    "case_0272": [
+      "propext"
+    ],
+    "case_0273": [
+      "propext"
+    ],
+    "case_0274": [
+      "propext"
+    ],
+    "case_0275": [
+      "propext"
+    ],
+    "case_0276": [
+      "propext"
+    ],
+    "case_0277": [
+      "propext"
+    ],
+    "case_0278": [
+      "propext"
+    ],
+    "case_0279": [
+      "propext"
+    ],
+    "case_0280": [
+      "propext"
+    ],
+    "case_0281": [
+      "propext"
+    ],
+    "case_0282": [
+      "propext"
+    ],
+    "case_0283": [
+      "propext"
+    ],
+    "case_0284": [
+      "propext"
+    ],
+    "case_0285": [
+      "propext"
+    ],
+    "case_0286": [
+      "propext"
+    ],
+    "case_0287": [
+      "propext"
+    ],
+    "case_0288": [
+      "propext"
+    ],
+    "case_0289": [
+      "propext"
+    ],
+    "case_0290": [
+      "propext"
+    ],
+    "case_0291": [
+      "propext"
+    ],
+    "case_0292": [
+      "propext"
+    ],
+    "case_0293": [
+      "propext"
+    ],
+    "case_0294": [
+      "propext"
+    ],
+    "case_0295": [
+      "propext"
+    ],
+    "case_0296": [
+      "propext"
+    ],
+    "case_0297": [
+      "propext"
+    ],
+    "case_0298": [
+      "propext"
+    ],
+    "case_0299": [
+      "propext"
+    ],
+    "case_0300": [
+      "propext"
+    ],
+    "case_0301": [
+      "propext"
+    ],
+    "case_0302": [
+      "propext"
+    ],
+    "case_0303": [
+      "propext"
+    ],
+    "case_0304": [
+      "propext"
+    ],
+    "case_0305": [
+      "propext"
+    ],
+    "case_0306": [
+      "propext"
+    ],
+    "case_0307": [
+      "propext"
+    ],
+    "case_0308": [
+      "propext"
+    ],
+    "case_0309": [
+      "propext"
+    ],
+    "case_0310": [
+      "propext"
+    ],
+    "case_0311": [
+      "propext"
+    ],
+    "case_0312": [
+      "propext"
+    ],
+    "case_0313": [
+      "propext"
+    ],
+    "case_0314": [
+      "propext"
+    ],
+    "case_0315": [
+      "propext"
+    ],
+    "case_0316": [
+      "propext"
+    ],
+    "case_0317": [
+      "propext"
+    ],
+    "case_0318": [
+      "propext"
+    ],
+    "case_0319": [
+      "propext"
+    ],
+    "case_0320": [
+      "propext"
+    ],
+    "case_0321": [
+      "propext"
+    ],
+    "case_0322": [
+      "propext"
+    ],
+    "case_0323": [
+      "propext"
+    ],
+    "case_0324": [
+      "propext"
+    ],
+    "case_0325": [
+      "propext"
+    ],
+    "case_0326": [
+      "propext"
+    ],
+    "case_0327": [
+      "propext"
+    ],
+    "case_0328": [
+      "propext"
+    ],
+    "case_0329": [
+      "propext"
+    ],
+    "case_0330": [
+      "propext"
+    ],
+    "case_0331": [
+      "propext"
+    ],
+    "case_0332": [
+      "propext"
+    ],
+    "case_0333": [
+      "propext"
+    ],
+    "case_0334": [
+      "propext"
+    ],
+    "case_0335": [
+      "propext"
+    ],
+    "case_0336": [
+      "propext"
+    ],
+    "case_0337": [
+      "propext"
+    ],
+    "case_0338": [
+      "propext"
+    ],
+    "case_0339": [
+      "propext"
+    ],
+    "case_0340": [
+      "propext"
+    ],
+    "case_0341": [
+      "propext"
+    ],
+    "case_0342": [
+      "propext"
+    ],
+    "case_0343": [
+      "propext"
+    ],
+    "case_0344": [
+      "propext"
+    ],
+    "case_0345": [
+      "propext"
+    ],
+    "case_0346": [
+      "propext"
+    ],
+    "case_0347": [
+      "propext"
+    ],
+    "case_0348": [
+      "propext"
+    ],
+    "case_0349": [
+      "propext"
+    ],
+    "case_0350": [],
+    "case_0351": [
+      "propext"
+    ],
+    "case_0352": [
+      "propext"
+    ],
+    "case_0353": [
+      "propext"
+    ],
+    "case_0354": [],
+    "case_0355": [
+      "propext"
+    ],
+    "case_0356": [
+      "propext"
+    ],
+    "case_0357": [],
+    "case_0358": [],
+    "case_0359": [
+      "propext"
+    ],
+    "case_0360": [
+      "propext"
+    ],
+    "case_0361": [
+      "propext"
+    ],
+    "case_0362": [
+      "propext"
+    ],
+    "case_0363": [],
+    "case_0364": [
+      "propext"
+    ],
+    "case_0365": [
+      "propext"
+    ],
+    "case_0366": [],
+    "case_0367": [],
+    "case_0368": [],
+    "case_0369": [
+      "propext"
+    ],
+    "case_0370": [
+      "propext"
+    ],
+    "case_0371": [],
+    "case_0372": [],
+    "case_0373": [
+      "propext"
+    ],
+    "case_0374": [
+      "propext"
+    ],
+    "case_0375": [
+      "propext"
+    ],
+    "case_0376": [],
+    "case_0377": [],
+    "case_0378": [],
+    "case_0379": [],
+    "case_0380": [],
+    "case_0381": [],
+    "case_0382": [],
+    "case_0383": [
+      "propext"
+    ],
+    "case_0384": [],
+    "case_0385": [
+      "propext"
+    ],
+    "case_0386": [
+      "propext"
+    ],
+    "case_0387": [
+      "propext"
+    ],
+    "case_0388": [
+      "propext"
+    ],
+    "case_0389": [
+      "propext"
+    ],
+    "case_0390": [],
+    "case_0391": [],
+    "case_0392": [
+      "propext"
+    ],
+    "case_0393": [
+      "propext"
+    ],
+    "case_0394": [],
+    "case_0395": [],
+    "case_0396": [],
+    "case_0397": [],
+    "case_0398": [
+      "propext"
+    ],
+    "case_0399": [
+      "propext"
+    ],
+    "case_0400": [],
+    "case_0401": [],
+    "case_0402": [
+      "propext"
+    ],
+    "case_0403": [],
+    "case_0404": [],
+    "case_0405": [],
+    "case_0406": [
+      "propext"
+    ],
+    "case_0407": [],
+    "case_0408": [
+      "propext"
+    ],
+    "case_0409": [
+      "propext"
+    ],
+    "case_0410": [
+      "propext"
+    ],
+    "case_0411": [],
+    "case_0413": [
+      "propext"
+    ],
+    "case_0415": [
+      "propext"
+    ],
+    "case_0417": [
+      "propext"
+    ],
+    "case_0419": [],
+    "case_0421": [
+      "propext"
+    ],
+    "case_0423": [],
+    "case_0425": [],
+    "case_0427": [],
+    "case_0429": [
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "summary": {
+    "seed": 20261218,
+    "problems": 500,
+    "distinct": 500,
+    "matches": 79,
+    "status_counts": {
+      "ABSTAIN": 500
+    },
+    "formally_verified": 0,
+    "false_certifications": 0,
+    "runtime_seconds": 134.31779219299642,
+    "by_kind": {
+      "arithmetic": {
+        "n": 120,
+        "matches": 20,
+        "lean_verified": 0
+      },
+      "conditional": {
+        "n": 50,
+        "matches": 0,
+        "lean_verified": 0
+      },
+      "dice": {
+        "n": 60,
+        "matches": 10,
+        "lean_verified": 0
+      },
+      "independent_pair": {
+        "n": 50,
+        "matches": 0,
+        "lean_verified": 0
+      },
+      "partition": {
+        "n": 60,
+        "matches": 10,
+        "lean_verified": 0
+      },
+      "unsupported": {
+        "n": 10,
+        "matches": 10,
+        "lean_verified": 0
+      },
+      "urn": {
+        "n": 50,
+        "matches": 0,
+        "lean_verified": 0
+      },
+      "zero_failure_audit": {
+        "n": 100,
+        "matches": 29,
+        "lean_verified": 0
+      }
+    }
+  },
+  "verified": false,
+  "errors": [
+    {
+      "theorem": "case_0250",
+      "error": "maximum recursion depth has been reached"
+    },
+    {
+      "theorem": "case_0253",
+      "error": "maximum recursion depth has been reached"
+    },
+    {
+      "theorem": "case_0274",
+      "error": "maximum recursion depth has been reached"
+    },
+    {
+      "theorem": "case_0277",
+      "error": "maximum recursion depth has been reached"
+    },
+    {
+      "theorem": "case_0282",
+      "error": "maximum recursion depth has been reached"
+    },
+    {
+      "theorem": "case_0289",
+      "error": "maximum recursion depth has been reached"
+    },
+    {
+      "theorem": "case_0297",
+      "error": "maximum recursion depth has been reached"
+    }
+  ],
+  "source_sha256": "c16a1522b6228aecc3c7e0a5a1f2de037a71f8dcb503b2a0e16887a6ca1775df"
+}

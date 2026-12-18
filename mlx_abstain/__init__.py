@@ -7,6 +7,7 @@ from .multisensor import MultiSensorGate
 from .regimes import OperatingRegimeGate, RegimeFeatures, RegimeContext
 from .signal_features import signal_window_features, persistent_alarm
 from .language import LanguageRiskGate, evidence_features, verify_record_answer
+from .epistemic import CertifiedEpistemicEngine
 from .forecast_risk import ForecastRiskGate
 from .causal import CausalGate
 from .gate import AbstentionGate
@@ -23,6 +24,7 @@ __all__ = [
     "signal_window_features",
     "persistent_alarm",
     "ForecastRiskGate",
+    "CertifiedEpistemicEngine",
     "LanguageRiskGate",
     "evidence_features",
     "verify_record_answer",

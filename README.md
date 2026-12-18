@@ -79,6 +79,36 @@ general semantic verification. Nothing is accepted if no threshold qualifies.
 
 [Local-language-model evaluation, setup and limitations](LANGUAGE_ABSTENTION_REPORT.md).
 
+## Certified Epistemic Engine (experimental)
+
+The optional CertifiedEpistemicEngine compiles a restricted typed problem
+language into Lean 4.19.0 proofs. It distinguishes formally true/false
+natural-number arithmetic, exact rational probabilities in finite models,
+a rigorous zero-error IID audit guarantee, and abstention. Lean validates
+the mathematics, **not** unsupported assumptions about the real world.
+Install the pinned Lean toolchain separately (e.g. using elan); no Mathlib
+dependency or network call is required at runtime.
+
+```python
+from mlx_abstain import CertifiedEpistemicEngine
+
+engine = CertifiedEpistemicEngine()  # Lean 4.19.0 must be on PATH
+r = engine.assess({"kind": "partition", "weights": [980, 10, 7, 3]})
+# exact 49/50 event probability; residual 1/100, 7/1000, 3/1000
+# r["lean_verified"] is true only after successful kernel and axiom audit
+assert engine.recheck({"kind": "partition", "weights": [980, 10, 7, 3]}, r)
+```
+
+A language or forecast gate's held-out accepted correctness labels can be
+audited with engine.audit_gate(accepted, correct, ...), using the explicit
+IID, frozen-policy, prespecified-test and label-quality attestations.
+149 independently sampled, zero-error accepted decisions suffice for a
+one-sided 95% confidence rejection of rational error rates at least 2%.
+This is not a 98% posterior probability of an individual statement, and
+independence is not inferred by Lean.
+
+[Formalization, 500-problem benchmark and limitations](EPISTEMIC_REPORT.md).
+
 ## What happens 16 seconds ahead?
 
 A temperature forecast gets harder as you look further ahead. In our M4 sensor example, using the same one-step uncertainty estimate at every step covered **90.7%** of temperatures at one second and just **29.2%** at 16 seconds. Calibrating each step separately kept average coverage near the **95%** target.
