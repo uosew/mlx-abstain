@@ -12,6 +12,47 @@ pip install mlx-abstain
 
 [Quick start](#quick-start) · [PyPI](https://pypi.org/project/mlx-abstain/) · [Thermal example](examples/m4_thermal_real.py) · [Multistep example](examples/multistep.py) · [Full report](REPORT.md)
 
+## Selective forecast risk (development branch)
+
+The primary objective is **reliability of the forecast, not detection of
+equipment faults**. The optional `ForecastRiskGate` leaves a frozen model's
+point forecasts unchanged. It learns to predict whether absolute forecast
+error will exceed an application-defined tolerance, then calibrates a cutoff
+on a separate set of labeled forecasts. A low-risk decision is not a guarantee
+that any individual forecast is correct.
+
+```sh
+pip install -e '.[selective]'
+```
+
+```python
+from mlx_abstain import ForecastRiskGate
+
+gate = ForecastRiskGate(tolerance=1.0, risk_target=0.05)
+# Each previous/history array is [batch, T] with T >= 8; the forecasts
+# in previous were made BEFORE their corresponding outcomes in history.
+# f is the current frozen point forecast, y its subsequently realized target.
+gateway = gate.fit(p_risk, history_risk, f_risk, y_risk)
+gateway.calibrate(p_cal, history_cal, f_cal, y_cal)
+decision = gateway.batch(p_live, history_live, f_live)
+# decision["accepted"], decision["abstain"], decision["pred"]
+```
+
+The base-model training, risk fitting, threshold calibration, and test
+must be disjoint. Do not initialize historical predictions using future
+outcomes. The optional context contains only information available at
+the forecast origin. By default risk calibration is empirical, not a
+distribution-shift guarantee. `confidence=0.95` with
+`calibrate(..., independent=True)` is for genuinely independent, identically
+distributed calibration rows only (not overlapping windows). The alternative
+`calibrate_coverage(..., coverage=0.7)` is an explicit coverage budget,
+not a risk promise. The gate can legitimately abstain on every forecast
+when calibration finds no eligible threshold.
+
+[Selective forecast benchmark and limitations](SELECTIVE_FORECAST_REPORT.md).
+Experimental equipment alarm functionality remains available as a separate
+application; it is not evidence that the forecast-abstention objective is met.
+
 ## What happens 16 seconds ahead?
 
 A temperature forecast gets harder as you look further ahead. In our M4 sensor example, using the same one-step uncertainty estimate at every step covered **90.7%** of temperatures at one second and just **29.2%** at 16 seconds. Calibrating each step separately kept average coverage near the **95%** target.
