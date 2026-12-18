@@ -199,3 +199,36 @@ overlapping time windows.
 **Not ready for industrial deployment.** The exploratory SKAB results
 show substantial transfer failures and high false-alarm rates even with
 commissioning; see [industrial evaluation](INDUSTRIAL_REPORT.md).
+
+
+## Experimental regime-aware equipment alarms
+
+Install the optional CPU scorer with the industrial extra. The alarm scorer
+is independent of the MLX forecast gate: use its alarm and valid fields
+alongside forecast abstention, never as interchangeable decisions.
+
+    from mlx_abstain import OperatingRegimeGate, RegimeFeatures
+    encoder = RegimeFeatures(expanded=True).fit(healthy_reference, verified_healthy=True)
+    context = encoder.commission(healthy_prefix, verified_healthy=True)
+    # Features are computed from completed [batch,64,sensors] histories.
+    features = encoder.transform(history, context)
+    # Fit and calibrate using distinct verified sessions, not the test stream.
+    gate = OperatingRegimeGate(method="boosted", alarm_rate=0.03)
+    gate.fit_reference(train_features, train_labels)
+    gate.calibrate(healthy_calibration_features, verified_healthy=True)
+    result = gate.batch(features)
+
+Use method="knn" with verified healthy reference features for the
+normal-only alternative; labeled faults are required for boosted or
+extra_trees. Each calibration uses regime-specific thresholds where enough
+healthy samples are available, otherwise pooled fallback. The output
+identifies the assigned regime and whether its threshold is local.
+The regime_clip parameter defaults to 5 to limit extreme values during
+clustering only. The exploratory clip-10000 candidate had better pooled
+metrics in SKAB but much sparser regime support.
+
+On the repeated SKAB grouped evaluation, a supervised variant achieved
+3.48% pooled FAR with 77.02% recall. Entirely unseen fault families raised
+FAR to 17.86%; the target is not guaranteed. See [regime report](REGIME_REPORT.md)
+and [grouped results](results/industrial_regimes.json). This is not a
+production safety system or an Apple GPU benchmark.
