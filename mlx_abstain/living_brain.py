@@ -41,10 +41,12 @@ def witness_valid(row: dict) -> bool:
     except (TypeError, KeyError, ValueError):
         return False
 
-def typed_candidate(row: dict, max_witness: int = 22) -> dict | None:
+def typed_candidate(row: dict, max_witness: int = 22, *, k3_theory: bool = False) -> dict | None:
     n,a,b,c,m=(row[x] for x in ("n","a","b","c","claimed_max"))
     xs=row["witness"]
     a,b,c=a%n,b%n,c%n
+    if k3_theory and (row["a"],row["b"],row["c"])==(1,3,0):
+        return dict(kind="k3_bounds",n=n)
     if a==1 and n%2==0 and b%2==1 and c%2==0:
         return dict(kind="modular_parity",n=n,b=b,c=c,claimed_max=m)
     if len(xs)<=max_witness:
@@ -68,7 +70,8 @@ def audit_k3(records: list[dict]) -> dict:
         n=x["n"]; predicted=k3_prediction(n)
         if d["lean_verified"] and d["status"]=="PROVEN_EXACT_MAXIMUM":
             state="exact_match" if d["lower_bound"]==predicted else "formal_counterexample"
-        elif d["lean_verified"] and d.get("lower_bound",0)>predicted:
+        elif d["lean_verified"] and (d.get("lower_bound",0)>predicted or
+                                    (d.get("upper_bound") is not None and d["upper_bound"]<predicted)):
             state="formal_counterexample"
         elif not r["python_witness_valid"]:
             state="invalid_evidence"
@@ -86,7 +89,7 @@ def audit_k3(records: list[dict]) -> dict:
 
 
 def assess_database(db: Path, engine: CertifiedEpistemicEngine, output: Path, *,
-                    max_witness: int = 22, batch_size: int = 64) -> dict:
+                    max_witness: int = 22, batch_size: int = 64, k3_theory: bool = False) -> dict:
     if not 0<=max_witness<=128 or not 1<=batch_size<=1000:
         raise ValueError("invalid batch or witness resource limit")
     if output.exists():
@@ -96,16 +99,16 @@ def assess_database(db: Path, engine: CertifiedEpistemicEngine, output: Path, *,
     # Freeze input before the first expensive proof; H24 may keep appending.
     (output/"snapshot.json").write_text(json.dumps({"rows":rows,"pending_excluded":pending,
                                                      "source_snapshot_sha256":digest(canonical(rows))},indent=2)+"\n")
-    records=[]; jobs={"parity":[],"witness":[]}
+    records=[]; jobs={"k3_theory":[],"parity":[],"witness":[]}
     start=time.monotonic()
     for i,row in enumerate(rows):
         ok=witness_valid(row)
-        p=typed_candidate(row,max_witness) if ok else None
+        p=typed_candidate(row,max_witness,k3_theory=k3_theory) if ok else None
         r=dict(index=i,source=row,python_witness_valid=ok,typed_problem=p,
                result={"status":"ABSTAIN","lean_verified":False,
                        "reason":"invalid stored row" if not ok else ("awaiting formal verification" if p else "witness exceeds configured kernel budget")})
         records.append(r)
-        if p:jobs["parity" if p["kind"]=="modular_parity" else "witness"].append((i,p))
+        if p:jobs["k3_theory" if p["kind"]=="k3_bounds" else "parity" if p["kind"]=="modular_parity" else "witness"].append((i,p))
     def checkpoint():
         target=output/"records.partial.json"
         tmp=output/"records.partial.tmp"
@@ -133,8 +136,9 @@ def assess_database(db: Path, engine: CertifiedEpistemicEngine, output: Path, *,
     summary=dict(rows=len(rows),pending_excluded=pending,source_snapshot_sha256=digest(canonical(rows)),
                  python_witness_valid=sum(r["python_witness_valid"] for r in records),
                  status_counts=dict(Counter(r["result"]["status"] for r in records)),
-                 exact_claim_agrees=sum(r["result"].get("claim_correct") is True for r in records),
-                 exact_claim_disagrees=sum(r["result"].get("claim_correct") is False for r in records),
+                 exact_claim_agrees=sum(r["result"]["status"]=="PROVEN_EXACT_MAXIMUM" and r["result"]["lower_bound"]==r["source"]["claimed_max"] for r in records),
+                 exact_claim_disagrees=sum(r["result"]["status"]=="PROVEN_EXACT_MAXIMUM" and r["result"]["lower_bound"]!=r["source"]["claimed_max"] for r in records),
+                 k3_theory_enabled=k3_theory,
                  lean_verified=sum(r["result"]["lean_verified"] for r in records),
                  by_family={},max_witness=max_witness,elapsed_seconds=time.monotonic()-start,
                  iid_audit=False,scope="finite snapshot; no probability of a universal conjecture",
@@ -155,9 +159,10 @@ def main():
     p.add_argument("--max-witness",type=int,default=22)
     p.add_argument("--batch-size",type=int,default=64)
     p.add_argument("--timeout",type=float,default=120)
+    p.add_argument("--k3-theory",action="store_true",help="use universal K3 interval and CRT certificates for K3 rows")
     a=p.parse_args()
     print(json.dumps(assess_database(a.db,CertifiedEpistemicEngine(a.lean,timeout=a.timeout),a.output,
-                                    max_witness=a.max_witness,batch_size=a.batch_size),indent=2))
+                                    max_witness=a.max_witness,batch_size=a.batch_size,k3_theory=a.k3_theory),indent=2))
 
 if __name__=="__main__":
     main()

@@ -1,0 +1,27 @@
+{
+  "seed": 20261218,
+  "synthetic_count": 500,
+  "synthetic_matches": 500,
+  "synthetic_status_counts": {
+    "PROVEN_EXACT_MAXIMUM": 139,
+    "PROVEN_BOUNDS": 325,
+    "PROVEN_RESTRICTED_MAXIMUM": 36
+  },
+  "small_exhaustive_cases": 14,
+  "real_k3_rows": 516,
+  "real_valid_witnesses": 516,
+  "real_inside_certified_interval": 516,
+  "real_formula_matches_solver": 516,
+  "real_status_counts": {
+    "PROVEN_EXACT_MAXIMUM": 317,
+    "PROVEN_BOUNDS": 199
+  },
+  "h24_pending_total_excluded": 1154,
+  "distinct_kernel_problems": 879,
+  "kernel_verified": 879,
+  "elapsed_seconds": 186.26138559500396,
+  "universal_upper_formula_proven": false,
+  "note": "A formal interval is not a probability; H24 solver rows are adaptive, not IID.",
+  "synthetic.json_sha256": "a01736f8dced1f86d044cff2b33a4cd0acbadd8277ef21b25d328eae52aaa732",
+  "h24_private.json_sha256": "6f5f09f84786edbb257c3cee6257e795c86783ce0cc72c007bdcd001fb056dee"
+}

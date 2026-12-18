@@ -353,3 +353,18 @@ subsets. Small instances up to n=9 can also be proved by complete finite
 enumeration. Larger arbitrary instances require additional upper-bound
 proofs; a witness alone must not be interpreted as a maximum. See
 [LIVING_BRAIN_REPORT.md](LIVING_BRAIN_REPORT.md).
+
+#### Symbolic K3 theory (x + 3y = z)
+
+`engine.assess({"kind": "k3_bounds", "n": 655})` certifies the constructive
+Living Brain conjectured value as a **lower bound** and a universal upper
+bound, without enumerating subsets. For even moduli or when the bounds
+coincide it certifies the exact maximum. For odd moduli the upper bound is
+floor((n−1)/3), with a CRT refinement when 3 divides n but 9 does not.
+For odd multiples of 9, `k3_restricted_nine` proves the exact maximum
+2n/9 **only in the domain excluding multiples of 3**.
+
+The command above accepts `--k3-theory` to apply the symbolic K3 gate
+to H24 rows. The complete conjectured upper bound remains open.
+See [K3_THEORY_REPORT.md](K3_THEORY_REPORT.md) for proof statements,
+reproducible tests, and limits.

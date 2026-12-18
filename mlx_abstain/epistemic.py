@@ -23,6 +23,8 @@ from typing import Any, Mapping
 LEAN_VERSION = "4.19.0"
 CORE = Path(__file__).with_name("epistemic_core.lean")
 MODULAR_CORE = Path(__file__).with_name("living_brain_core.lean")
+K3_CORE = Path(__file__).with_name("k3_core.lean")
+K3_THEOREMS = frozenset(['nodup_length_subset', 'canonical_mem', 'canonical_length', 'interval_nodup', 'interval_bounded', 'k3_interval_free', 'solve_three_aux', 'solve_three', 'k3_base_lower', 'lift_length', 'lift_free', 'k3_lift_lower', 'k3_nine_lower', 'mod3_mul_inj_small', 'equal_mod_three_d', 'fibre3_total', 'k3_project_fibre', 'k3_crt_upper', 'k3_crt_exact', 'k3_zero', 'k3_max_has_size', 'k3_candidate_lower', 'k3_nine_candidate_lower', 'k3_fold_lower', 'k3_formula_lower', 'negTwo_bounded', 'negTwo_injective', 'negTwo_sum', 'negTwo_relation', 'negTwo_twice', 'k3_triple_valid', 'k3_odd_upper', 'negTwo_mod3', 'k3_free_sublist', 'k3_fibre_upper', 'k3_restricted_nine_upper', 'k3_restricted_nine_exact', 'k3_odd_floor', 'k3_even_exact', 'k3_counterexample_has_multiple3'])
 MAX_BATCH = 1000
 SAFE_AXIOMS = frozenset({"propext", "Quot.sound", "Classical.choice"})
 
@@ -273,6 +275,65 @@ def _modular(p: dict) -> Proposal:
                          claim_correct=False if lb>m else None, **data), statement+" := by decide")
 
 
+def _k3_bounds(p: dict) -> Proposal:
+    """Certify a constructive lower bound and symbolic universal upper bound.
+
+    The maximizing divisor is chosen by Python, but Lean independently
+    certifies the selected construction and upper bound. The generic
+    theorem k3_formula_lower also proves the full formula is attainable.
+    """
+    fields(p, {"kind", "n"})
+    n = nat(p["n"],lo=1,hi=1_000_000_000)
+    if n%2==0:
+        l=u=n//2
+        theorem=f"theorem {{name}} : K3Maximum {n} {l} := k3_even_exact {l} (by decide)"
+        construction={"type":"odd_residues"}
+        method="parity"
+    else:
+        ds=set()
+        for d in range(1,math.isqrt(n)+1):
+            if n%d==0:ds.update((d,n//d))
+        candidates=[((n//d)*((d+3)//5),d) for d in ds if d%3]
+        if n%9==0:candidates.append((2*(n//9),9))
+        l,d=max(candidates)
+        if d==9:
+            lower=f"k3_nine_lower {n//9}"
+            construction={"type":"nine_lift","divisor":9,"base_size":2}
+        else:
+            lower=f"k3_lift_lower {d} {n//d} (by decide) (by decide)"
+            construction={"type":"interval_lift","divisor":d,"base_size":(d+3)//5}
+        u=(n-1)//3
+        upper=f"k3_odd_floor {n} (by decide)"
+        method="three_disjoint_dilates"
+        if n%3==0 and n%9!=0:
+            b=n//3; u=3*((b-1)//3)
+            upper=f"k3_crt_upper {b} {(b-1)//3} (by decide) (by decide) (k3_odd_floor {b} (by decide))"
+            method="crt_exact_reduction_then_three_dilates"
+        theorem=(f"theorem {{name}} : K3HasSize {n} {l} ∧ "
+                 f"(∀ xs : List Nat, xs.Sublist (List.range {n}) → modularFree {n} 1 3 0 xs=true → xs.length≤{u}) := by\n"
+                 f"  exact ⟨{lower}, {upper}⟩")
+    return Proposal(dict(status="PROVEN_EXACT_MAXIMUM" if l==u else "PROVEN_BOUNDS",
+                         n=n,a=1,b=3,c=0,lower_bound=l,upper_bound=u,
+                         witness_model=construction,upper_method=method,
+                         maximum_known=l==u,lean_verified=False,
+                         assumptions=["Positive modulus; residues form a set, and repeated coordinates are allowed."]),theorem)
+
+def _k3_restricted(p: dict) -> Proposal:
+    fields(p,{"kind","n"})
+    n=nat(p["n"],lo=9,hi=1_000_000_000)
+    if n%9 or n%2==0:return abstain("restricted theorem requires a positive odd multiple of 9")
+    h=n//9
+    theorem=f"""theorem {{name}} :
+      (∃ xs : List Nat, xs.Sublist (List.range {n}) ∧ modularFree {n} 1 3 0 xs=true ∧
+        k3NoMultiples3 xs ∧ xs.length={2*h}) ∧
+      (∀ xs : List Nat, xs.Sublist (List.range {n}) → modularFree {n} 1 3 0 xs=true →
+        k3NoMultiples3 xs → xs.length≤{2*h}) := k3_restricted_nine_exact {h} (by decide)"""
+    return Proposal(dict(status="PROVEN_RESTRICTED_MAXIMUM",n=n,a=1,b=3,c=0,
+                         lower_bound=2*h,upper_bound=2*h,maximum_known_in_restricted_domain=True,
+                         scope="subsets excluding every multiple of 3; not the unrestricted maximum",
+                         lean_verified=False,assumptions=["Positive odd multiple of 9; no element divisible by 3."]),theorem)
+
+
 def propose(p: dict) -> Proposal:
     """Safe typed compiler; never treats text from a caller as Lean code."""
     try:
@@ -281,6 +342,8 @@ def propose(p: dict) -> Proposal:
         if k=="arithmetic":return _integer(p)
         if k=="modular_candidate":return _modular(p)
         if k=="modular_parity":return _modular_parity(p)
+        if k=="k3_bounds":return _k3_bounds(p)
+        if k=="k3_restricted_nine":return _k3_restricted(p)
         if k in ("partition","urn","independent_pair","dice","conditional"):return _finite(p)
         if k=="zero_failure_audit":return _audit(p)
         return abstain("unsupported or underdetermined claim")
@@ -312,8 +375,10 @@ class CertifiedEpistemicEngine:
             d=dict(pr.decision,problem_sha256=h,certificate=None)
             out.append(d)
         core=CORE.read_text()
-        modular=any(isinstance(p,dict) and p.get("kind") in ("modular_candidate","modular_parity") and pr.theorem for p,pr in zip(problems,proposals))
+        k3=any(isinstance(p,dict) and p.get("kind") in ("k3_bounds","k3_restricted_nine") and pr.theorem for p,pr in zip(problems,proposals))
+        modular=k3 or any(isinstance(p,dict) and p.get("kind") in ("modular_candidate","modular_parity") and pr.theorem for p,pr in zip(problems,proposals))
         if modular:core+="\n"+MODULAR_CORE.read_text()
+        if k3:core+="\n"+K3_CORE.read_text()
         names=[f"case_{i:04d}" for i,pr in enumerate(proposals) if pr.theorem]
         if not names:return out
         corps=[core,"\nnamespace Epistemic\n"]
@@ -353,6 +418,7 @@ class CertifiedEpistemicEngine:
                     seen[m[1]]=sorted(axioms)
             expected=set(names)|{"mass_partition","good_power","path_power","zero_failure_bound"}
             if modular:expected|={"modular_free_spec","subsets_complete","modular_upper","bounded_nodup_length","shift_injective","modular_half_upper","odd_residues_length","odd_residues_free","modular_even_odd_exact"}
+            if k3:expected|=K3_THEOREMS
             if not expected<=seen.keys():raise RuntimeError("missing theorem axiom audit")
             report["verified"]=True
             report["axiom_audit"]=seen
