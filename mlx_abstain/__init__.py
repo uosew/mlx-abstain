@@ -5,6 +5,7 @@ __version__ = _distribution_version("mlx-abstain")
 from .multistep import MultiStepGate
 from .multisensor import MultiSensorGate
 from .regimes import OperatingRegimeGate, RegimeFeatures, RegimeContext
+from .signal_features import signal_window_features, persistent_alarm
 from .causal import CausalGate
 from .gate import AbstentionGate
 from .models import Harmonic
@@ -17,6 +18,8 @@ __all__ = [
     "OperatingRegimeGate",
     "RegimeFeatures",
     "RegimeContext",
+    "signal_window_features",
+    "persistent_alarm",
     "CausalGate",
     "AbstentionGate",
     "Decision",

@@ -33,7 +33,7 @@ def metrics(y, p):
     )
 
 
-def evaluate(data, *, robust_only=False):
+def evaluate(data, *, robust_only=False, group_calibration=False, persistence=False):
     import pandas as pd
     from sklearn.model_selection import StratifiedKFold
     from sklearn.model_selection import train_test_split
@@ -100,6 +100,8 @@ def evaluate(data, *, robust_only=False):
         files=files,
         excluded=excluded,
         reference_rows=len(ref),
+        group_calibration=group_calibration,
+        persistence=persistence,
         evaluations={},
     )
     for protocol, splits in [("grouped", grouped), ("heldout_family", family_splits)]:
@@ -112,7 +114,9 @@ def evaluate(data, *, robust_only=False):
                 ("boosted", "expanded", True, 0.03, 5.0),
             ]
         )
-        if robust_only:
+        if group_calibration or persistence:
+            configs = [("boosted", "expanded", True, 0.03, 1e4)]
+        elif robust_only:
             configs = [c for c in configs if c[-1] == 5.0]
         for method, profile, local, rate, clip in configs:
             key = f"{protocol}/{method}/{profile}/{'regime' if local else 'pooled'}/{rate:.2f}"
@@ -138,7 +142,12 @@ def evaluate(data, *, robust_only=False):
                 gate = OperatingRegimeGate(
                     method=method, alarm_rate=rate, per_regime=local, regime_clip=clip
                 )
-                gate.fit_reference(X, y).calibrate(cx[cy == 0], verified_healthy=True)
+                gate.fit_reference(X, y).calibrate(
+                    cx[cy == 0], verified_healthy=True,
+                    groups=np.concatenate([np.full(len(labels[i]), i) for i in cal])[cy == 0]
+                    if group_calibration else None,
+                    allow_small_sample=group_calibration,
+                )
                 cal_prediction = gate.batch(cx)["alarm"]
                 yfold = []
                 pfold = []
@@ -147,6 +156,9 @@ def evaluate(data, *, robust_only=False):
                     r = gate.batch(f[i])
                     assert r["valid"].all()
                     p = r["alarm"]
+                    if persistence:
+                        from mlx_abstain.signal_features import persistent_alarm
+                        p = persistent_alarm(p, r["valid"])
                     y = labels[i]
                     m = metrics(y, p)
                     hit = np.flatnonzero(p & (y == 1))
@@ -170,7 +182,7 @@ def evaluate(data, *, robust_only=False):
                         train=[files[i] for i in train],
                         calibration=[files[i] for i in cal],
                         test=[files[i] for i in test],
-                        calibration_metrics=metrics(cy, cal_prediction),
+                        calibration_metrics=metrics(cy, cal_prediction),  # raw, before persistence
                         calibration_regime_counts=gate.regime_counts.tolist(),
                         thresholds=gate.thresholds.tolist(),
                         local_calibration=gate.local_calibration.tolist(),
@@ -200,6 +212,8 @@ if __name__ == "__main__":
         action="store_true",
         help="Recompute only clipped regime variants; separate output recommended.",
     )
+    p.add_argument("--group-calibration", action="store_true")
+    p.add_argument("--persistence", action="store_true")
     args = p.parse_args()
     if args.output is None:
         args.output = Path(
@@ -209,7 +223,7 @@ if __name__ == "__main__":
         )
     args.output.write_text(
         json.dumps(
-            evaluate(args.data, robust_only=args.robust_only), separators=(",", ":")
+            evaluate(args.data, robust_only=args.robust_only, group_calibration=args.group_calibration, persistence=args.persistence), separators=(",", ":")
         )
         + "\n"
     )

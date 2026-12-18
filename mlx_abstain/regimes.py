@@ -226,16 +226,46 @@ class OperatingRegimeGate:
             raise ValueError("insufficient healthy calibration rows at selected rate")
         return float(np.sort(a)[k - 1])
 
-    def calibrate(self, healthy_features, *, verified_healthy=False):
+    def calibrate(self, healthy_features, *, verified_healthy=False, groups=None,
+                  allow_small_sample=False, margin=0.0):
+        """Set thresholds using verified healthy calibration only.
+
+        groups optionally imposes the worst session-specific upper quantile
+        as a floor. Small groups raise unless allow_small_sample is explicit;
+        that fallback uses their maximum and flags unresolved rank. margin
+        adds a nonnegative multiple of the upper-tail spread. None of these
+        heuristics guarantees future false-alarm rates under distribution shift.
+        """
         if self.scorer is None:
             raise RuntimeError("fit reference first")
+        if not math.isfinite(margin) or margin < 0:
+            raise ValueError("margin must be finite and nonnegative")
         if verified_healthy is not True:
             raise ValueError("healthy calibration certification required")
         a = _matrix(healthy_features, "calibration")
         if a.shape[1] != self.n_features:
             raise ValueError("feature shape mismatch")
         s, r = self._scores(a)
-        pooled = self._quantile(s, self.alarm_rate)
+        # Small calibration sets cannot resolve the requested upper rank.
+        # Explicit opt-in provides an empirical maximum, NOT a valid bound.
+        def threshold(scores):
+            try:
+                return self._quantile(scores, self.alarm_rate)
+            except ValueError:
+                if not allow_small_sample:
+                    raise
+                return float(np.max(scores))
+
+        pooled = threshold(s)
+        group_thresholds = {}
+        if groups is not None:
+            g = np.asarray(groups)
+            if g.shape != (len(a),):
+                raise ValueError("expected one calibration group per row")
+            for group in np.unique(g):
+                values = s[g == group]
+                group_thresholds[str(group)] = threshold(values)
+            pooled = max(pooled, max(group_thresholds.values()))
         counts = np.bincount(r, minlength=self.n_regimes)
         thresholds = np.full(self.n_regimes, pooled)
         local = np.zeros(self.n_regimes, dtype=bool)
@@ -244,12 +274,24 @@ class OperatingRegimeGate:
                 self.min_regime_rows, math.ceil(1 / self.alarm_rate)
             ):
                 thresholds[k] = self._quantile(s[r == k], self.alarm_rate)
+                if groups is not None:
+                    thresholds[k] = max(thresholds[k], pooled)
                 local[k] = True
+        # Optional additive guard band in units of the upper-tail spread.
+        # It is a conservative heuristic, not a distribution-shift guarantee.
+        thresholds += margin * np.maximum(thresholds - np.median(s), 0.0)
         self.thresholds, self.regime_counts, self.local_calibration = (
             thresholds,
             counts,
             local,
         )
+        self.group_thresholds = group_thresholds
+        self.calibration_rank_resolved = len(a) >= math.ceil(1 / self.alarm_rate) - 1
+        if groups is not None:
+            self.calibration_rank_resolved &= all(
+                np.sum(g == group) >= math.ceil(1 / self.alarm_rate) - 1
+                for group in np.unique(g)
+            )
         self.pooled_threshold = pooled
         return self
 

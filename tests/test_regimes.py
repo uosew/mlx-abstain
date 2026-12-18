@@ -92,3 +92,32 @@ def test_supervised_optional(method):
     )
     assert test["alarm"][:200].mean() < 0.10
     assert test["alarm"][200:].mean() > 0.95
+
+
+def test_group_calibration_and_margin():
+    import numpy as np
+    from mlx_abstain.regimes import OperatingRegimeGate
+    rng = np.random.default_rng(42)
+    ref = rng.normal(size=(100, 2))
+    cal = np.r_[rng.normal(size=(50, 2)), rng.normal(3, 1, (50, 2))]
+    groups = np.repeat([0, 1], 50)
+    gate = OperatingRegimeGate(n_regimes=1).fit_reference(ref, verified_healthy=True)
+    gate.calibrate(cal, verified_healthy=True)
+    base = gate.thresholds.copy()
+    gate.calibrate(cal, verified_healthy=True, groups=groups)
+    assert np.all(gate.thresholds >= base)
+    group = gate.thresholds.copy()
+    assert gate.calibration_rank_resolved
+    gate.calibrate(cal, verified_healthy=True, groups=groups, margin=1)
+    assert np.all(gate.thresholds >= group)
+
+
+def test_small_calibration_explicit():
+    import numpy as np
+    import pytest
+    from mlx_abstain.regimes import OperatingRegimeGate
+    gate = OperatingRegimeGate(n_regimes=1).fit_reference(np.arange(20).reshape(-1, 1), verified_healthy=True)
+    with pytest.raises(ValueError):
+        gate.calibrate([[0], [1]], verified_healthy=True)
+    gate.calibrate([[0], [1]], verified_healthy=True, allow_small_sample=True)
+    assert not gate.calibration_rank_resolved
