@@ -326,6 +326,16 @@ class ExactSearch:
         return out
 
 
+
+def _contains_residual_premise(allowed, residual, index):
+    """Set-based implication query; independently enumerate small subsets."""
+    if len(allowed)<=6:
+        from itertools import combinations
+        return any(frozenset(s) in index for k in range(len(allowed)+1)
+                   for s in combinations(allowed,k))
+    return any(f<=allowed for f in residual)
+
+
 def verify(problem: Problem, result: dict, *, require_certificate=True):
     """Independent set-based checker; no search engine logic is trusted.
 
@@ -372,9 +382,56 @@ def verify(problem: Problem, result: dict, *, require_certificate=True):
         elif typ == "add_isolated":
             _, mask, child = node
             I = set(bits(mask)) if type(mask) is int and mask > 0 else set()
-            if not I or not I <= rem or any(e&I for e in residual):
+            if not I or not I <= rem:
                 raise ValueError("false isolated dominance")
+            # A normalized residual may omit supersets. An incident edge is
+            # harmless only if an unaffected residual premise implies it.
+            incident=[e for e in residual if e&I]
+            if incident:
+                index={frozenset(e) for e in residual}
+                if any(not _contains_residual_premise(e-I,residual,index) for e in incident):
+                    raise ValueError("false isolated dominance")
             stack.append((yes|I, rem-I, child))
+        elif typ == "factor":
+            _, mask, parts = node
+            I=set(bits(mask)) if type(mask) is int and mask>=0 else None
+            if I is None or not I<=rem or not isinstance(parts,(list,tuple)) or len(parts)<2:
+                raise ValueError("invalid factorization")
+            covered=set(I);premises=[];cap=sum(w[i] for i in yes|I)
+            for vertices, result in parts:
+                V=set(vertices)
+                if (not V or len(V)!=len(vertices) or any(type(i) is not int for i in vertices)
+                    or sorted(V)!=list(vertices) or not V<=rem or V&covered):
+                    raise ValueError("invalid factor partition")
+                covered|=V
+                local=[e for e in residual if e<=V]
+                # Independently canonicalize to the minimal antichain; the
+                # search may have omitted only redundant supersets.
+                local=sorted({tuple(sorted(e)) for e in local if not any(f<e for f in local)})
+                idx={v:i for i,v in enumerate(vertices)}
+                p=Problem("component",problem.family,tuple(w[i] for i in vertices),
+                          tuple(sorted(tuple(idx[i] for i in e) for e in local)))
+                audited=verify(p,result)
+                if not audited["exact"]:raise ValueError("uncertified factor")
+                count+=audited["checked_nodes"]
+                cap+=result["lower"];premises.extend(map(set,local))
+            if covered!=rem or any(not any(f<=e for f in premises) for e in residual):
+                raise ValueError("crossing factor constraint")
+            if cap>target:raise ValueError("insufficient factor bound")
+        elif typ == "exchange":
+            _, u, v, child = node
+            if (type(u) is not int or type(v) is not int or u==v or
+                u not in rem or v not in rem or w[v]<w[u] or {u,v} not in residual):
+                raise ValueError("invalid exchange")
+            # Any feasible solution containing u can substitute v for u.
+            # Check against unnormalized original residual premises.
+            index={frozenset(e) for e in residual}
+            for e in residual:
+                if v in e and u not in e:
+                    preimage=(e-{v})|{u}
+                    if not _contains_residual_premise(preimage,residual,index):
+                        raise ValueError("false exchange preimage")
+            stack.append((yes,rem-{u},child))
         elif typ == "split":
             _, i, a, z = node
             if type(i) is not int or i not in rem: raise ValueError("invalid split")

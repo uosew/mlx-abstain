@@ -399,3 +399,12 @@ independently checked, exportable to Lean 4, and reusable via generic
 hypergraph matching. The experimental candidates did not beat the existing
 champion on paired 100-instance benchmarks, so the conservative validation
 gate does not promote them. See [the synthesis report](RULE_SYNTHESIS_REPORT.md).
+
+### Experimental: counterexample-guided algorithm synthesis
+
+Living Brain can synthesize and verify transformation guards by iteratively
+finding concrete semantic counterexamples, then compile those guards into
+constraint deletion, vertex exchange, and independent factorization programs.
+It selects deployment schedules on separate data and only promotes a verified
+archive when the validation and holdout acceptance gates pass. See
+[CEGIS report](CEGIS_REPORT.md).
