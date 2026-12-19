@@ -1,0 +1,11 @@
+'edge_delete' does not depend on any axioms
+benchmarks/cegis_general.lean:19:5: warning: unused variable `hne`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+benchmarks/cegis_general.lean:21:5: warning: unused variable `hconf`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'exchange_feasible' does not depend on any axioms
+'exchange_weight' does not depend on any axioms
+'factor_feasible' does not depend on any axioms
+'factor_bound' does not depend on any axioms
+'exchange_cannot_both' does not depend on any axioms
+'factor_local' does not depend on any axioms

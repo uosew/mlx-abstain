@@ -1,0 +1,229 @@
+{
+  "summary": {
+    "seed": 20261218,
+    "problems": 500,
+    "distinct": 500,
+    "matches": 500,
+    "status_counts": {
+      "PROVEN_TRUE": 50,
+      "PROVEN_FALSE": 50,
+      "EXACT_PROBABILITY": 250,
+      "ABSTAIN": 114,
+      "STATISTICAL_GUARANTEE": 36
+    },
+    "formally_verified": 421,
+    "false_certifications": 0,
+    "runtime_seconds": 176.75760894300038,
+    "by_kind": {
+      "arithmetic": {
+        "n": 120,
+        "matches": 120,
+        "lean_verified": 100
+      },
+      "conditional": {
+        "n": 50,
+        "matches": 50,
+        "lean_verified": 50
+      },
+      "dice": {
+        "n": 60,
+        "matches": 60,
+        "lean_verified": 50
+      },
+      "independent_pair": {
+        "n": 50,
+        "matches": 50,
+        "lean_verified": 50
+      },
+      "partition": {
+        "n": 60,
+        "matches": 60,
+        "lean_verified": 50
+      },
+      "unsupported": {
+        "n": 10,
+        "matches": 10,
+        "lean_verified": 0
+      },
+      "urn": {
+        "n": 50,
+        "matches": 50,
+        "lean_verified": 50
+      },
+      "zero_failure_audit": {
+        "n": 100,
+        "matches": 100,
+        "lean_verified": 71
+      }
+    }
+  },
+  "statistical_simulation": {
+    "protocol": "synthetic IID Bernoulli audit; exact probability computed from stipulated distribution; CI descriptive only",
+    "rows": [
+      {
+        "true_error": {
+          "numerator": 1,
+          "denominator": 100
+        },
+        "audit_n": 149,
+        "repeated_audits": 200000,
+        "zero_failures": 45068,
+        "observed_rate": 0.22534,
+        "exact_rate": {
+          "numerator": 2236886739786476942835949752603913292760966111018483071418655132513523257806743834842412954281032228188149943805662228960542770734506677850900115209398529044708987471872528626516826290232653394476610037932869668459730956031512633122151378619782978699675577604407786023685025329285986532830063754899,
+          "denominator": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+        },
+        "exact_rate_decimal": 0.2236886739786477,
+        "simultaneous_99_interval": [
+          0.2224597150525014,
+          0.22823870869952073
+        ],
+        "exact_inside_interval": true,
+        "true_null": false,
+        "theoretical_false_certification_at_most_5": null
+      },
+      {
+        "true_error": {
+          "numerator": 1,
+          "denominator": 50
+        },
+        "audit_n": 149,
+        "repeated_audits": 200000,
+        "zero_failures": 9962,
+        "observed_rate": 0.04981,
+        "exact_rate": {
+          "numerator": 690583065321410287626292085537972715300480368003338496160869041427304669737867034589143817017804621722336632571189210875794991908134172902337134248425836911577025265831475127172291059752216280131884904718008788436761631735763271417399353425326562942449,
+          "denominator": 14012984643248170709237295832899161312802619418765157717570682838897910826858606014866381883621215820312500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+        },
+        "exact_rate_decimal": 0.0492816543300896,
+        "simultaneous_99_interval": [
+          0.04831931547477038,
+          0.051330916535205356
+        ],
+        "exact_inside_interval": true,
+        "true_null": true,
+        "theoretical_false_certification_at_most_5": true
+      },
+      {
+        "true_error": {
+          "numerator": 3,
+          "denominator": 100
+        },
+        "audit_n": 149,
+        "repeated_audits": 200000,
+        "zero_failures": 2065,
+        "observed_rate": 0.010325,
+        "exact_rate": {
+          "numerator": 106902633912001874916141936776489389613468871677711528926614569787703585867169396163205288913393864153474165660507654557660946429550206288058228614797216109791032053340789153974374601723391732680833928503619480415658086564172053008637786158694357456809972526336595631711534771454718443559227342817,
+          "denominator": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+        },
+        "exact_rate_decimal": 0.010690263391200187,
+        "simultaneous_99_interval": [
+          0.009640388262386584,
+          0.011042583386961222
+        ],
+        "exact_inside_interval": true,
+        "true_null": true,
+        "theoretical_false_certification_at_most_5": true
+      },
+      {
+        "true_error": {
+          "numerator": 1,
+          "denominator": 20
+        },
+        "audit_n": 149,
+        "repeated_audits": 200000,
+        "zero_failures": 97,
+        "observed_rate": 0.000485,
+        "exact_rate": {
+          "numerator": 34220515064869830622217395484488611573241007744001424114372615902881200722891110230544118086486017487381036249281610201765891031204487835080659598388243869981268784460056579309586416186424579,
+          "denominator": 71362384635297994052914298472474756819137331200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+        },
+        "exact_rate_decimal": 0.00047953155208806363,
+        "simultaneous_99_interval": [
+          0.00034696304168345556,
+          0.0006572425050156221
+        ],
+        "exact_inside_interval": true,
+        "true_null": true,
+        "theoretical_false_certification_at_most_5": true
+      },
+      {
+        "true_error": {
+          "numerator": 1,
+          "denominator": 10
+        },
+        "audit_n": 149,
+        "repeated_audits": 200000,
+        "zero_failures": 0,
+        "observed_rate": 0.0,
+        "exact_rate": {
+          "numerator": 15210164339843152887925114153565368440718188402815270719053354453152110797499897399311134017298771265361164937844221560312612525862855086062889,
+          "denominator": 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+        },
+        "exact_rate_decimal": 1.5210164339843154e-07,
+        "simultaneous_99_interval": [
+          0.0,
+          3.453817993824023e-05
+        ],
+        "exact_inside_interval": true,
+        "true_null": true,
+        "theoretical_false_certification_at_most_5": true
+      }
+    ],
+    "n148_exact": 0.05028740237764245,
+    "n149_exact": 0.0492816543300896
+  },
+  "records_files": [
+    {
+      "file": "epistemic_cases_000_049.json",
+      "sha256": "c0f928bd13e5b7ddd6b374b69f0a26e8a4a7b8411b153e26aa4d54da164baca5",
+      "n": 50
+    },
+    {
+      "file": "epistemic_cases_050_099.json",
+      "sha256": "2f7fafbdda3438732e8c7286292132256e52f8bccf5b57a39aba55d576631122",
+      "n": 50
+    },
+    {
+      "file": "epistemic_cases_100_149.json",
+      "sha256": "ac042d9f4608891f0dec7cb990d08ad1804a812d3d41fdf1ee582f469fb78489",
+      "n": 50
+    },
+    {
+      "file": "epistemic_cases_150_199.json",
+      "sha256": "9ceb97ea4379815914103ebd788782503e9689271ce64973341d4c7063e1a8ff",
+      "n": 50
+    },
+    {
+      "file": "epistemic_cases_200_249.json",
+      "sha256": "00db7b9c7b725a88b5cdc512f09aa458bdb5f21cada054496ea27d01046bd009",
+      "n": 50
+    },
+    {
+      "file": "epistemic_cases_250_299.json",
+      "sha256": "3a93e964b26bfdf10ba433c2c1117d51f1ac7fa053adc75c2dbd8da647a54f47",
+      "n": 50
+    },
+    {
+      "file": "epistemic_cases_300_349.json",
+      "sha256": "19595493090f6995d42fd528153a751726ac60ac763eada63b522d129558b36f",
+      "n": 50
+    },
+    {
+      "file": "epistemic_cases_350_399.json",
+      "sha256": "df1094923f248c7cdbd01d2c9d793c541547a67d15cce5bd2b974f5eebf667ea",
+      "n": 50
+    },
+    {
+      "file": "epistemic_cases_400_449.json",
+      "sha256": "ddbe65721936f087d2de363fc017357aadd3a92e2ad050fb98daa2a5145062a7",
+      "n": 50
+    },
+    {
+      "file": "epistemic_cases_450_499.json",
+      "sha256": "063a331908785fe50f9cd5cbd8d399dc2de571014057efa17a16eee69bfea22f",
+      "n": 50
+    }
+  ]
+}

@@ -12,6 +12,103 @@ pip install mlx-abstain
 
 [Quick start](#quick-start) · [PyPI](https://pypi.org/project/mlx-abstain/) · [Thermal example](examples/m4_thermal_real.py) · [Multistep example](examples/multistep.py) · [Full report](REPORT.md)
 
+## Selective forecast risk (development branch)
+
+The primary objective is **reliability of the forecast, not detection of
+equipment faults**. The optional `ForecastRiskGate` leaves a frozen model's
+point forecasts unchanged. It learns to predict whether absolute forecast
+error will exceed an application-defined tolerance, then calibrates a cutoff
+on a separate set of labeled forecasts. A low-risk decision is not a guarantee
+that any individual forecast is correct.
+
+```sh
+pip install -e '.[selective]'
+```
+
+```python
+from mlx_abstain import ForecastRiskGate
+
+gate = ForecastRiskGate(tolerance=1.0, risk_target=0.05)
+# Each previous/history array is [batch, T] with T >= 8; the forecasts
+# in previous were made BEFORE their corresponding outcomes in history.
+# f is the current frozen point forecast, y its subsequently realized target.
+gateway = gate.fit(p_risk, history_risk, f_risk, y_risk)
+gateway.calibrate(p_cal, history_cal, f_cal, y_cal)
+decision = gateway.batch(p_live, history_live, f_live)
+# decision["accepted"], decision["abstain"], decision["pred"]
+```
+
+The base-model training, risk fitting, threshold calibration, and test
+must be disjoint. Do not initialize historical predictions using future
+outcomes. The optional context contains only information available at
+the forecast origin. By default risk calibration is empirical, not a
+distribution-shift guarantee. `confidence=0.95` with
+`calibrate(..., independent=True)` is for genuinely independent, identically
+distributed calibration rows only (not overlapping windows). The alternative
+`calibrate_coverage(..., coverage=0.7)` is an explicit coverage budget,
+not a risk promise. The gate can legitimately abstain on every forecast
+when calibration finds no eligible threshold.
+
+[Selective forecast benchmark and limitations](SELECTIVE_FORECAST_REPORT.md).
+Experimental equipment alarm functionality remains available as a separate
+application; it is not evidence that the forecast-abstention objective is met.
+
+## Experimental local-language-model abstention
+
+For generated answers, use the separate opt-in LanguageRiskGate; it does not
+replace the time-series forecast gates. Fit on labeled answer signals (such as
+token probability, margin, entropy and lexical evidence), then calibrate on
+disjoint labeled answers. Inference uses only those observable signals.
+
+```python
+from mlx_abstain import LanguageRiskGate
+
+gate = LanguageRiskGate(risk_target=0.05)
+gate.fit(risk_signals, risk_correct)
+gate.calibrate(cal_signals, cal_correct)
+decision = gate.batch(live_signals)
+# decision["accepted"] and decision["abstain"]
+```
+
+Install the native MLX runtime with `pip install -e '.[language]'`.
+For CPU benchmarking, the optional GGUF backend uses llama-cpp-python.
+The gate estimates answer-error risk, **not factual truth**; empirical
+calibration can fail after distribution shift. For explicit record lookups,
+verify_record_answer implements a strict deterministic evidence check, not
+general semantic verification. Nothing is accepted if no threshold qualifies.
+
+[Local-language-model evaluation, setup and limitations](LANGUAGE_ABSTENTION_REPORT.md).
+
+## Certified Epistemic Engine (experimental)
+
+The optional CertifiedEpistemicEngine compiles a restricted typed problem
+language into Lean 4.19.0 proofs. It distinguishes formally true/false
+natural-number arithmetic, exact rational probabilities in finite models,
+a rigorous zero-error IID audit guarantee, and abstention. Lean validates
+the mathematics, **not** unsupported assumptions about the real world.
+Install the pinned Lean toolchain separately (e.g. using elan); no Mathlib
+dependency or network call is required at runtime.
+
+```python
+from mlx_abstain import CertifiedEpistemicEngine
+
+engine = CertifiedEpistemicEngine()  # Lean 4.19.0 must be on PATH
+r = engine.assess({"kind": "partition", "weights": [980, 10, 7, 3]})
+# exact 49/50 event probability; residual 1/100, 7/1000, 3/1000
+# r["lean_verified"] is true only after successful kernel and axiom audit
+assert engine.recheck({"kind": "partition", "weights": [980, 10, 7, 3]}, r)
+```
+
+A language or forecast gate's held-out accepted correctness labels can be
+audited with engine.audit_gate(accepted, correct, ...), using the explicit
+IID, frozen-policy, prespecified-test and label-quality attestations.
+149 independently sampled, zero-error accepted decisions suffice for a
+one-sided 95% confidence rejection of rational error rates at least 2%.
+This is not a 98% posterior probability of an individual statement, and
+independence is not inferred by Lean.
+
+[Formalization, 500-problem benchmark and limitations](EPISTEMIC_REPORT.md).
+
 ## What happens 16 seconds ahead?
 
 A temperature forecast gets harder as you look further ahead. In our M4 sensor example, using the same one-step uncertainty estimate at every step covered **90.7%** of temperatures at one second and just **29.2%** at 16 seconds. Calibrating each step separately kept average coverage near the **95%** target.
@@ -165,3 +262,149 @@ python -m benchmarks.fused
 ## Limitations
 
 95% is the nominal calibration level. Exact split-conformal guarantees require exchangeable trajectories. S01 and S02 are previously examined identification sessions with overlapping windows. No blind rollout was accessed. The model must encode its own lags and prevent future information entering the features. Runtime ratios refer to synchronized steady-state medians on tested shapes. See [measurements](REPORT.md), [horizons](results/horizons.png) and [anomaly curves](results/weak.png). The thermal example processes the bundled sample locally.
+
+## Experimental multisensor gate (development branch)
+
+The new MultiSensorGate separates an unreliable forecast from an equipment
+alarm. These are not interchangeable. CausalGate and MultiStepGate now
+accept min_energy=None to disable the fixed null-energy rejection for
+applications where near-zero predictions can be meaningful. Their defaults
+are unchanged. MultiSensorGate defaults to that opt-out and retains each
+channel's diagnostic reason code.
+
+    from mlx_abstain import MultiSensorGate
+    gate = MultiSensorGate(model, alarm_rate=0.05)
+    gate.fit(cal_x, cal_history, cal_target, training_rmse=training_rmse)
+    result = gate.batch(x, history)
+    # result["alarm"], result["abstain"], result["valid"], result["sensor_codes"]
+
+A model maps float32 [rows, features] to [rows, sensors]. Completed history
+has shape [batch, T, sensors]; inputs have T+1 rows and targets [batch,
+sensors]. The final feature row may predict the next observation; it is not
+used in the joint alarm score. The result includes point forecasts and
+marginal conformal half-widths. An invalid input is explicitly marked
+invalid and abstained; the absence of an alarm on an invalid row is not a
+healthy decision.
+
+For supervised maintenance or commissioning, explicitly call
+gate.recalibrate(cal_x, cal_history, cal_target, verified_healthy=True)
+only after independent confirmation of health and while keeping the model
+and preprocessing fixed. There is no automatic assimilation of faults.
+A nominal alarm_rate is not a guarantee under distribution shift or
+overlapping time windows.
+
+**Not ready for industrial deployment.** The exploratory SKAB results
+show substantial transfer failures and high false-alarm rates even with
+commissioning; see [industrial evaluation](INDUSTRIAL_REPORT.md).
+
+
+## Experimental regime-aware equipment alarms
+
+Install the optional CPU scorer with the industrial extra. The alarm scorer
+is independent of the MLX forecast gate: use its alarm and valid fields
+alongside forecast abstention, never as interchangeable decisions.
+
+    from mlx_abstain import OperatingRegimeGate, RegimeFeatures
+    encoder = RegimeFeatures(expanded=True).fit(healthy_reference, verified_healthy=True)
+    context = encoder.commission(healthy_prefix, verified_healthy=True)
+    # Features are computed from completed [batch,64,sensors] histories.
+    features = encoder.transform(history, context)
+    # Fit and calibrate using distinct verified sessions, not the test stream.
+    gate = OperatingRegimeGate(method="boosted", alarm_rate=0.03)
+    gate.fit_reference(train_features, train_labels)
+    gate.calibrate(healthy_calibration_features, verified_healthy=True)
+    result = gate.batch(features)
+
+Use method="knn" with verified healthy reference features for the
+normal-only alternative; labeled faults are required for boosted or
+extra_trees. Each calibration uses regime-specific thresholds where enough
+healthy samples are available, otherwise pooled fallback. The output
+identifies the assigned regime and whether its threshold is local.
+The regime_clip parameter defaults to 5 to limit extreme values during
+clustering only. The exploratory clip-10000 candidate had better pooled
+metrics in SKAB but much sparser regime support.
+
+On the repeated SKAB grouped evaluation, a supervised variant achieved
+3.48% pooled FAR with 77.02% recall. Entirely unseen fault families raised
+FAR to 17.86%; the target is not guaranteed. See [regime report](REGIME_REPORT.md)
+and [grouped results](results/industrial_regimes.json). This is not a
+production safety system or an Apple GPU benchmark.
+
+### Living Brain H24 — formal combinatorial discovery audit
+
+The optional Certified Epistemic Engine can now read an existing Living Brain
+`modular_hunt.db` **without writing to it**. It distinguishes a checked
+witness (lower bound), a certified maximum, a refuted upper bound and
+abstention. Solver verification flags and agreement with a conjecture are
+not treated as proof or as IID statistical samples.
+
+```bash
+python -m mlx_abstain.living_brain \
+  --db /path/to/LivingBrain/modular_hunt.db \
+  --lean /path/to/lean \
+  --output living-brain-certificates
+```
+
+Lean proves the universal bound |A| ≤ floor(n/2) for the modular equation
+x + b*y + c = z, with repeated coordinates allowed. When n is positive
+and even, b is odd and c is even, the odd residues attain the bound,
+certifying the exact maximum for the entire family, without enumerating
+subsets. Small instances up to n=9 can also be proved by complete finite
+enumeration. Larger arbitrary instances require additional upper-bound
+proofs; a witness alone must not be interpreted as a maximum. See
+[LIVING_BRAIN_REPORT.md](LIVING_BRAIN_REPORT.md).
+
+#### Symbolic K3 theory (x + 3y = z)
+
+`engine.assess({"kind": "k3_bounds", "n": 655})` certifies the constructive
+Living Brain conjectured value as a **lower bound** and a universal upper
+bound, without enumerating subsets. For even moduli or when the bounds
+coincide it certifies the exact maximum. For odd moduli the upper bound is
+floor((n−1)/3), with a CRT refinement when 3 divides n but 9 does not.
+For odd multiples of 9, `k3_restricted_nine` proves the exact maximum
+2n/9 **only in the domain excluding multiples of 3**.
+
+The command above accepts `--k3-theory` to apply the symbolic K3 gate
+to H24 rows. The complete conjectured upper bound remains open.
+See [K3_THEORY_REPORT.md](K3_THEORY_REPORT.md) for proof statements,
+reproducible tests, and limits.
+
+### Living Brain Meta-Evolution (experimental research)
+
+The opt-in `mlx_abstain.meta_evolution` module evolves typed algorithm
+policies for exact maximum-weight forbidden-hyperedge search. It combines
+branch selection, constructive heuristics, certified upper bounds and
+stopping policies; it stores candidate lineage in a hash-linked archive.
+A separate checker validates witnesses and exact-search certificates,
+and budget exhaustion produces abstention. The benchmark freezes a
+100-instance holdout, excludes one problem family from development,
+and compares the selected policy with two fixed policies under equal
+abstract work allowances. No Apple GPU or 7B inference is needed to
+run the model-independent engine.
+
+```sh
+python -m benchmarks.meta_evolution_100 all --out new-meta-run
+```
+
+See [META_EVOLUTION_REPORT.md](META_EVOLUTION_REPORT.md). A separate
+optional CPU-LLM proposal pilot is available in
+`benchmarks.meta_evolution_llm_pilot`; it measures policy selection, not
+model-alone mathematical discovery.
+
+### Experimental: Living Brain proof-carrying rule synthesis
+
+The Meta-Evolution Engine can now synthesize local mathematical pruning
+inequalities rather than just combine named policies. Generated rules are
+independently checked, exportable to Lean 4, and reusable via generic
+hypergraph matching. The experimental candidates did not beat the existing
+champion on paired 100-instance benchmarks, so the conservative validation
+gate does not promote them. See [the synthesis report](RULE_SYNTHESIS_REPORT.md).
+
+### Experimental: counterexample-guided algorithm synthesis
+
+Living Brain can synthesize and verify transformation guards by iteratively
+finding concrete semantic counterexamples, then compile those guards into
+constraint deletion, vertex exchange, and independent factorization programs.
+It selects deployment schedules on separate data and only promotes a verified
+archive when the validation and holdout acceptance gates pass. See
+[CEGIS report](CEGIS_REPORT.md).

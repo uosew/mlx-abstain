@@ -14,9 +14,10 @@ class MultiStepGate:
     No unobserved multi-step outcomes enter the prediction window.
     """
 
-    def __init__(self, model, confidence=0.95):
+    def __init__(self, model, confidence=0.95, *, min_energy=1.0):
         if not 0 < confidence < 1:
             raise ValueError("invalid level")
+        self.min_energy = min_energy
         self.model = model
         self.confidence = confidence
         self.base = None
@@ -43,7 +44,11 @@ class MultiStepGate:
         ):
             raise ValueError("one positive training RMSE per horizon required")
         p = self._outputs(x, history, h)
-        base = CausalGate(lambda rows: self.model(rows)[:, 0], self.confidence)
+        base = CausalGate(
+            lambda rows: self.model(rows)[:, 0],
+            self.confidence,
+            min_energy=self.min_energy,
+        )
         base.fit(x, history, target[:, 0], training_rmse=scales[0].item())
         scale = base._stats(p[:, :, 0], history)[3][:, None]
         scores = mx.abs(target - p[:, -1, :]) / scale
@@ -105,7 +110,14 @@ class MultiStepGate:
         cfg = mx.concatenate(
             [
                 mx.array(
-                    [base.pool, 0.0, *base.limits, base.reversal_limit, base.pair_limit]
+                    [
+                        base.pool,
+                        0.0,
+                        *base.limits,
+                        base.reversal_limit,
+                        base.pair_limit,
+                        base.min_energy,
+                    ]
                 ),
                 self.q,
                 self.joint,
