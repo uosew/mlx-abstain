@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mlx-abstain · Explore forecast uncertainty on Apple Silicon</title>
+<meta name="description" content="Replay 332 real Apple M4 temperature forecasts. Compare adaptive prediction intervals with split conformal and a one-step baseline. Inspect why MLX abstained.">
+<link rel="canonical" href="https://uosew.github.io/mlx-abstain/">
+<meta property="og:title" content="When should a forecast abstain? · mlx-abstain">
+<meta property="og:description" content="Explore 332 Apple M4 temperature forecasts. Compare intervals and inspect the three abstentions.">
+<meta property="og:image" content="https://uosew.github.io/mlx-abstain/preview.png">
+<meta property="og:url" content="https://uosew.github.io/mlx-abstain/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<script defer src="replay.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#234fd9"/><path d="M5 19h6l4-10 6 18 4-10h6" fill="none" stroke="white" stroke-width="2.6" stroke-linejoin="round"/></svg>mlx-abstain</div>
+<nav><a href="https://pypi.org/project/mlx-abstain/">PyPI</a><a href="https://github.com/uosew/mlx-abstain">GitHub ↗</a></nav></header>
+<main>
+<div class="intro">
+<div class="label">APPLE M4 &nbsp; / &nbsp; THERMAL REPLAY</div>
+<h1>When should a forecast abstain?</h1>
+<p>Explore 16 seconds of chip temperature at a time. Change the interval method, then find the three windows where the MLX model withheld its forecast.</p>
+</div>
+<noscript>Enable JavaScript to explore the replay or read the <a href="https://github.com/uosew/mlx-abstain#what-happens-16-seconds-ahead">benchmark results</a>.</noscript>
+<section class="panel" aria-label="Forecast explorer">
+<div class="controls">
+<div role="group" aria-label="Prediction interval method" id="methods">
+<button data-key="mlx-abstain" aria-pressed="true">mlx-abstain</button>
+<button data-key="Split" aria-pressed="false">Split conformal</button>
+<button data-key="IID" aria-pressed="false">One-step IID</button>
+</div>
+<button id="jump">Next abstention →</button>
+</div>
+<div class="plot">
+<div class="legend"><span>Measured °C</span><span>Forecast</span><span>95% target band</span></div>
+<svg id="chart" role="img" aria-label="Temperature forecast and measured values"></svg>
+<div class="scrub">
+<button id="prev" aria-label="Previous window">←</button>
+<label for="window">Window <b id="num"></b> / 332</label>
+<input id="window" type="range" min="1" max="332" value="142" aria-label="Window number">
+<button id="next" aria-label="Next window">→</button>
+</div>
+</div>
+<aside aria-live="polite">
+<div class="label">MLX GATE DECISION</div>
+<strong id="decision"></strong>
+<p id="why"></p>
+<div class="label">SELECTED INTERVAL</div>
+<dl>
+<div><dt>Steps inside</dt><dd id="hits"></dd></div>
+<div><dt>Mean width</dt><dd id="width"></dd></div>
+</dl>
+<a id="link" href="#window=142">Link to this window ↗</a>
+</aside>
+</section>
+<section class="results">
+<h2>Across all 332 windows</h2>
+<p>Each method uses the same point forecasts. Coverage counts the temperatures inside the band across 5,312 forecast steps, including the three withheld windows.</p>
+<table><thead><tr><th>Interval method</th><th>Coverage</th><th>Mean width</th></tr></thead><tbody id="summary"></tbody></table>
+<p id="method"></p>
+<details><summary>How to read this experiment</summary>
+<p>We trained a small MLP on the first 800 samples of session S01 and calibrated on 276 windows from the rest of S01. Each overlapping S02 test window advances by four seconds. The chart shows the last 12 seconds of the 64-second history and the next 16 observations. The gate uses past information only. Changing the band leaves its decision unchanged.</p>
+<p>The 95% target applies to each horizon separately. A band can miss some steps even when the gate accepts. Both sessions had been examined before this comparison. Performance on a new deployment may differ. In the nonlinear simulations, split conformal had a slightly better average interval score.</p>
+<p>This page replays saved MLX outputs locally in your browser. To regenerate them on Apple Silicon, run <code>python -m benchmarks.export_replay</code> in the installed repository.</p>
+<a href="https://github.com/uosew/mlx-abstain/blob/main/benchmarks/export_replay.py">Replay source ↗</a> · <a href="https://github.com/uosew/mlx-abstain/blob/main/results/interval_comparison.csv">Benchmark CSV ↗</a>
+</details>
+</section>
+<section class="install"><div><h2>Try it on your Mac</h2><p>Apple Silicon · Python 3.10+ · MIT</p></div><div><code>pip install mlx-abstain</code> <a href="https://github.com/uosew/mlx-abstain#quick-start">Quick start ↗</a></div></section>
+</main>
+<footer><span>mlx-abstain · v0.4.0</span><a href="https://github.com/uosew/mlx-abstain/issues">Report a result or issue ↗</a></footer>
+</body></html>

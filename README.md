@@ -4,7 +4,11 @@
 
 **Give your MLX time-series model a way to say “I don’t know.”**
 
-Calibrate prediction intervals on Apple Silicon and check incoming signals for drift, sudden spikes and changes in noise. Get an `ACCEPT` decision with a forecast or an `ABSTAIN` decision with a reason.
+Calibrate prediction intervals for time-series forecasting on Apple Silicon and check incoming signals for drift, sudden spikes and changes in noise. Get an `ACCEPT` decision with a forecast or an `ABSTAIN` decision with a reason.
+
+**[Explore 332 Apple M4 forecasts in your browser →](https://uosew.github.io/mlx-abstain/)**
+
+Start with [a temperature rise](https://uosew.github.io/mlx-abstain/#window=142&method=IID) and switch from One-step IID to mlx-abstain. Then [inspect an abstention](https://uosew.github.io/mlx-abstain/#window=85&method=mlx-abstain) triggered by a spike in recent errors. The demo replays recorded MLX outputs on any device. No installation required.
 
 ```sh
 pip install mlx-abstain
@@ -146,6 +150,7 @@ python -m pytest -q
 python examples/multistep.py
 python -m benchmarks.interval_comparison
 python -m benchmarks.evidence_plots
+python -m benchmarks.export_replay
 ```
 
 <details>
